@@ -128,7 +128,7 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:15px}
 <main id="view"></main>
 
 <footer class="band"><div class="wrap">
-  Psalms in Verse sets each psalm as a congregational hymn, one stanza for each verse, kept as close to the Hebrew as the meter allows. Teaching draws on Allen P. Ross, <i>A Commentary on the Psalms</i> (Kregel), Samuel Terrien, <i>The Psalms: Strophic Structure and Theological Commentary</i> (Eerdmans); and David M. Howard Jr. and Andrew J. Schmutzer, eds., <i>Reading the Psalms Theologically</i> (Lexham). Write to <a href="#contact">contact@psalmsinverse.com</a> · The lyric videos are also on YouTube at <a href="https://www.youtube.com/@psalmsinverse">youtube.com/@psalmsinverse</a>.
+  Psalms in Verse sets each psalm as a congregational hymn, one stanza for each verse, kept as close to the Hebrew as the meter allows. Teaching draws on Allen P. Ross, <i>A Commentary on the Psalms</i> (Kregel), Samuel Terrien, <i>The Psalms: Strophic Structure and Theological Commentary</i> (Eerdmans); and David M. Howard Jr. and Andrew J. Schmutzer, eds., <i>Reading the Psalms Theologically</i> (Lexham). Write to <a href="#contact">contact@psalmsinverse.com</a> · Watch all the lyric videos in order on <a href="https://www.youtube.com/playlist?list=PLQ3eivt0JZkM">YouTube</a>.
 </div></footer>
 
 <script>
@@ -268,7 +268,7 @@ const psalm=p=>{
     <p class="lede">${esc(p.intro)}</p>
   </div><div class="mini" aria-hidden="true">PSALM ${p.word}</div></div>
   <div class="player"><video controls preload="metadata" playsinline poster="videos/psalm-${p.n}.jpg" title="Psalm ${p.n} lyric video"><source src="videos/psalm-${p.n}.mp4" type="video/mp4">Your browser cannot play this video.</video></div>
-  <p class="cap">Lyric video: sing along with the words on screen.</p>
+  <p class="cap">Lyric video: sing along with the words on screen. <a href="https://www.youtube.com/playlist?list=PLQ3eivt0JZkM">Watch the whole series on YouTube →</a></p>
   <p class="idea">${esc(p.idea)}</p>
   ${p.strophes.map(st).join('')}
   <h2 style="margin-top:40px">Where it sits in the Psalter</h2>

@@ -23,7 +23,7 @@
    PICTURE: the series' black covers fanned on the first screen, each opening its psalm.
    COLOUR and TYPE: paper white, ink black, rubric red; EB Garamond for psalm text, Source Sans 3 for teaching.
    LAYOUT: one reading column; stanzas left, teaching notes beside them on wide screens, stacked on phones. */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0d0d);--ink:light-dark(#151515,#ecebe8);--soft:light-dark(#5e5e5e,#a6a5a2);--line:light-dark(#e4e2de,#2a2a2a);--red:light-dark(#a8201a,#e0574f);--panel:light-dark(#f6f5f3,#161616)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0d0d);--ink:light-dark(#151515,#ecebe8);--soft:light-dark(#5e5e5e,#a6a5a2);--line:light-dark(#e4e2de,#2a2a2a);--red:light-dark(#a8201a,#e0574f);--panel:light-dark(#f6f5f3,#161616);--gold:light-dark(#8f6b1e,#d8b45a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
@@ -63,6 +63,7 @@ h3{font-size:24px}
 .strophe{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(20px,4vw,52px);padding:32px 0;border-bottom:1px solid var(--line)}
 .stanza{font:400 19px/1.5 "EB Garamond",serif;margin:0 0 18px}
 .stanza .v{display:block;color:var(--red);font:600 12px/1 "Source Sans 3",sans-serif;margin-bottom:4px}
+.notes .rubric,.notes h3{color:var(--gold)}
 .notes p{margin:0 0 12px;max-width:62ch}
 .selah{font:italic 17px "EB Garamond",serif;color:var(--red);margin:0 0 18px}
 .words{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px;margin-top:12px}

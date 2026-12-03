@@ -458,21 +458,20 @@ const reflections=()=>`<section class="band"><div class="wrap">
   <p class="lede">Longer pieces on threads that run through several psalms, each with a hymn of its own.</p>
   <div class="cards" style="margin-top:28px">${REF.map(r=>`<article class="card"><p class="rubric">Psalms ${r.psalms[0]}–${r.psalms[r.psalms.length-1]}</p><h3>${esc(r.title)}</h3><p>${esc(r.sub)}</p><a class="more" href="#reflection-${r.slug}">Read the reflection and sing “${esc(r.song.title)}”</a></article>`).join('')}</div>
 </div></section>`;
-const reflection=r=>`<section class="band"><div class="wrap essay">
-  <p class="rubric">Reflection · Psalms ${r.psalms[0]}–${r.psalms[r.psalms.length-1]}</p><h1>${esc(r.title)}</h1>
-  <p class="lede">${esc(r.sub)}</p>
-  <div style="margin-top:28px">${refBody(r.body)}</div>
-</div></section>
-<section class="band"><div class="wrap">
+const reflection=r=>`<section class="band"><div class="wrap">
   <div class="phead"><div>
-    <p class="rubric">The hymn</p><h1>${esc(r.song.title)}</h1>
-    <p class="lede">${esc(r.song.meter)}. ${esc(r.song.note)}</p>
+    <p class="rubric">Reflection · Psalms ${r.psalms[0]}–${r.psalms[r.psalms.length-1]}</p><h1>${esc(r.song.title)}</h1>
+    <p class="lede">${esc(r.sub)} ${esc(r.song.meter)}. ${esc(r.song.note.replace(/^A hymn that gathers[^.]*\.\s*/,''))}</p>
   </div>${r.song.cover?`<img class="mini" src="${r.song.cover}" alt="" width="600" height="600">`:''}</div>
   ${r.song.video?`<div class="player"><video controls preload="metadata" playsinline poster="${r.song.poster||''}" title="${esc(r.song.title)} lyric video"><source src="${r.song.video}" type="video/mp4">Your browser cannot play this video.</video></div>`:''}
   ${r.song.strophes.map(h=>`<div class="strophe">
     <div>${h.stanzas.map(n=>`<p class="stanza"><span class="v">stanza ${n}</span>${r.song.stanzas[n-1].map(esc).join('<br>')}</p>`).join('')}</div>
     <div class="notes"><p class="rubric">${esc(h.label.split(' · ')[0])} · ${esc(h.src)}</p><h3 style="margin-bottom:12px">${esc(h.head)}</h3>${h.notes.map(n=>`<p>${esc(n)}</p>`).join('')}</div>
   </div>`).join('')}
+</div></section>
+<section class="band"><div class="wrap essay">
+  <p class="rubric">Read the reflection</p><h2 style="margin-top:6px">${esc(r.title)}</h2>
+  <div style="margin-top:20px">${refBody(r.body)}</div>
   <p style="margin-top:28px">Read the psalms behind it: ${r.psalms.map(n=>HAVE.includes(n)?`<a href="#psalm-${n}">Psalm ${n}</a>`:`Psalm ${n}`).join(' · ')}</p>
   <p><a href="#reflections">← All reflections</a></p>
 </div></section>`;

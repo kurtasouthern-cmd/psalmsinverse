@@ -41,7 +41,7 @@ h1,h2,h3{font-family:"EB Garamond",serif;font-weight:500;line-height:1.08;text-w
 h1{font-size:clamp(36px,5vw,52px)}
 h2{font-size:clamp(28px,3.4vw,38px);margin-bottom:12px}
 h3{font-size:24px}
-.essay{max-width:68ch}.essay p{font-size:18px;line-height:1.7}.essay h2{margin-top:36px}.essay blockquote{margin:22px 0;padding:4px 0 4px 20px;border-left:3px solid var(--gold)}.essay blockquote p{font-family:"EB Garamond",serif;font-style:italic;font-size:20px;line-height:1.5;margin:0 0 10px}.essay blockquote cite{display:block;font-style:normal;font-size:14px;color:var(--soft)}.refsong{margin-top:48px;padding-top:28px;border-top:1px solid var(--line,#ddd)}.refsong .stanza{font-family:"EB Garamond",serif;font-size:20px;line-height:1.5;margin:0 0 16px}.refsong .strophe{margin:30px 0 10px}.refsong .strophe .rubric,.refsong .strophe h3{color:var(--gold)}.refsong .strophe h3{margin:2px 0 0}.refsong .v{display:block;font-family:"Source Sans 3",sans-serif;font-size:12px;color:var(--red);letter-spacing:.04em}
+.essay{max-width:68ch}.essay p{font-size:18px;line-height:1.7}.essay h2{margin-top:36px}.essay blockquote{margin:22px 0;padding:4px 0 4px 20px;border-left:3px solid var(--gold)}.essay blockquote p{font-family:"EB Garamond",serif;font-style:italic;font-size:20px;line-height:1.5;margin:0 0 10px}.essay blockquote cite{display:block;font-style:normal;font-size:14px;color:var(--soft)}.refsong{margin-top:48px;padding-top:28px;border-top:1px solid var(--line,#ddd)}.refsong .stanza{font-family:"EB Garamond",serif;font-size:20px;line-height:1.5;margin:0 0 16px}.refsong .rstrophe{display:block;margin:30px 0 10px}.refsong .rstrophe .rubric,.refsong .rstrophe h3{color:var(--gold)}.refsong .rstrophe h3{margin:2px 0 0}.refsong .v{display:block;font-family:"Source Sans 3",sans-serif;font-size:12px;color:var(--red);letter-spacing:.04em}
 .lede{font-size:19px;color:var(--soft);max-width:60ch;margin:16px 0 0}
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
 .fan{position:relative;height:clamp(360px,44vw,500px)}
@@ -466,7 +466,7 @@ const reflection=r=>`<section class="band"><div class="wrap essay">
     <p class="rubric">The hymn</p><h2 style="margin-top:6px">${esc(r.song.title)}</h2>
     <p style="color:var(--soft)">${esc(r.song.meter)}. ${esc(r.song.note)}</p>
     ${r.song.video?`<div class="player"><video controls preload="metadata" playsinline poster="${r.song.poster||''}" title="${r.song.title} lyric video"><source src="${r.song.video}" type="video/mp4">Your browser cannot play this video.</video></div>`:''}
-    ${r.song.stanzas.map((st,i)=>{const h=(r.song.strophes||[]).find(x=>x.from===i+1);return (h?`<div class="strophe"><p class="rubric">${esc(h.label)} · ${esc(h.src)}</p><h3>${esc(h.head)}</h3></div>`:'')+`<p class="stanza"><span class="v">stanza ${i+1}</span>${st.map(esc).join('<br>')}</p>`}).join('')}
+    ${r.song.stanzas.map((st,i)=>{const h=(r.song.strophes||[]).find(x=>x.from===i+1);return (h?`<div class="rstrophe"><p class="rubric">${esc(h.label)} · ${esc(h.src)}</p><h3>${esc(h.head)}</h3></div>`:'')+`<p class="stanza"><span class="v">stanza ${i+1}</span>${st.map(esc).join('<br>')}</p>`}).join('')}
   </div>
   <p style="margin-top:28px">Read the psalms behind it: ${r.psalms.map(n=>HAVE.includes(n)?`<a href="#psalm-${n}">Psalm ${n}</a>`:`Psalm ${n}`).join(' · ')}</p>
   <p><a href="#reflections">← All reflections</a></p>

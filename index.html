@@ -73,13 +73,13 @@ h3{font-size:24px}
 .parc{flex-basis:0;border-top:3px solid var(--soft);padding-top:12px;display:flex;flex-direction:column}
 .parc.a1{border-top-color:var(--red)}.parc.a3{border-top-color:var(--gold)}
 .ptag{font-family:"EB Garamond",serif;font-size:23px;margin:0}.parc.a1 .ptag{color:var(--red)}.parc.a3 .ptag{color:var(--gold)}
-.pdesc{font-size:15px;line-height:1.5;color:var(--soft);margin:6px 0 14px}
-.pbooks{display:flex;gap:8px;margin-top:auto}
+.pdesc{font-size:15px;line-height:1.5;color:var(--soft);margin:6px 0 14px;min-height:45px}
+.pbooks{display:flex;gap:8px;flex:1}
 .pbook{flex-basis:0;background:var(--panel);border-radius:8px;padding:12px;display:flex;flex-direction:column;gap:2px;text-decoration:none;color:var(--ink);min-height:44px}
 .pbook b{font:600 15px/1.2 "Source Sans 3",sans-serif}.pbook span{font-size:14px;color:var(--soft)}.pbook em{font-size:13px;color:var(--soft);margin-top:6px;line-height:1.35}
 a.pbook{border:1.5px solid var(--red)}a.pbook b{color:var(--red)}a.pbook:hover{background:var(--bg)}
 .gdb{padding:0 4px 18px;max-width:68ch}.gdb p{margin:0;line-height:1.65}
-@media(max-width:760px){.pmap{flex-direction:column;gap:22px}}
+@media(max-width:760px){.pmap{flex-direction:column;gap:22px}.pbooks{flex-direction:column;flex:none}.pbook{flex-basis:auto}.pdesc{min-height:0}}
 .dsteps{list-style:none;padding:0;margin:22px 0 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
 .dsteps li{background:var(--panel);border-radius:8px;padding:14px 14px 16px;position:relative}
 .dsteps .dn{display:inline-flex;width:28px;height:28px;border-radius:50%;background:var(--red);color:#fff;font:600 14px/1 "Source Sans 3",sans-serif;align-items:center;justify-content:center;margin-bottom:8px}
@@ -487,7 +487,7 @@ const psalter=()=>`<section class="band"><div class="wrap">
    <div class="parc a1" style="flex-grow:41"><p class="ptag">Kingship established</p><p class="pdesc">David’s prayers in trouble; God upholds his king.</p>
     <div class="pbooks"><a class="pbook" href="#book-one" style="flex-grow:41"><b>Book I</b><span>Psalms 1–41</span><em>Opens with the gateway, Psalms 1–2</em><i class="dv">David, Pss 3–41: a king God sets up</i></a></div></div>
    <div class="parc a2" style="flex-grow:48"><p class="ptag">Kingship broken</p><p class="pdesc">Laments over Jerusalem’s fall; Psalm 89 asks where God’s promise to David has gone.</p>
-    <div class="pbooks"><div class="pbook" style="flex-grow:31"><b>Book II</b><span>Psalms 42–72</span><i class="dv">David, Pss 51–71: a king brought low. “The prayers of David are ended” (72:20)</i></div><div class="pbook" style="flex-grow:17"><b>Book III</b><span>Psalms 73–89</span><i class="dv">David falls almost silent; Psalm 89 asks where God’s promise went</i></div></div></div>
+    <div class="pbooks"><div class="pbook" style="flex-grow:31"><b>Book II</b><span>Psalms 42–72</span><i class="dv">David, Pss 51–71: a king brought low. “The prayers of David are ended” (72:20)</i></div><div class="pbook" style="flex-grow:17"><b>Book III</b><span>Psalms 73–89</span><i class="dv">David falls almost silent</i></div></div></div>
    <div class="parc a3" style="flex-grow:61"><p class="ptag">Kingship restored</p><p class="pdesc">The LORD reigns; an ideal King, afflicted yet victorious, and a Zion built by God.</p>
     <div class="pbooks"><div class="pbook" style="flex-grow:17"><b>Book IV</b><span>Psalms 90–106</span><i class="dv">David, Pss 101–103: a humble king who stays faithful</i></div><div class="pbook" style="flex-grow:44"><b>Book V</b><span>Psalms 107–150</span><em>Closes with the final Hallelujah, Psalms 146–150</em><i class="dv">David, Pss 108–110: a king who is also a priest</i><i class="dv">David, Pss 138–145: he hands the crown back to “my God and King”</i></div></div></div>
   </div>
@@ -499,7 +499,8 @@ const psalter=()=>`<section class="band"><div class="wrap">
    <div><h3>Each part has a heart</h3><p>Like a good sermon, each section of the Psalter puts its most important point in the middle. Read those middle psalms in order and you hear the story above: God gives David a kingdom, it falls, and God promises a better King.</p></div>
    <div><h3>Neighbors talk to each other</h3><p>Psalms placed side by side share words on purpose. Psalm 3 picks up the “holy hill” of Psalm 2. Psalms 3 and 4 both speak of lying down to sleep, trusting God. Psalm 8 sings of the “son of man.” Read together, they point past David to the greater King to come.</p></div>
   </div>
-  <p class="src">Sources: Peter C. W. Ho, “The Macrostructural Design and Logic of the Psalter”; James M. Hamilton Jr., “David’s Biblical Theology and Typology in the Psalms”; Seth D. Postell, “Does the Book of Psalms Present a Divine Messiah?”, in David M. Howard Jr. and Andrew J. Schmutzer, eds., <i>Reading the Psalms Theologically</i> (Lexham). Summarized in our own words.</p>
+  <p style="max-width:62ch;margin-top:40px;font-size:18px;line-height:1.65">As each new psalm is sung, it takes its place in its book. Start at the beginning with <a href="#psalm-1">Psalm 1</a>, or hear the newest, <a href="#psalm-${PS[PS.length-1].n}">Psalm ${PS[PS.length-1].n}: ${esc(PS[PS.length-1].title)}</a>.</p>
+  <p class="src">Sources: Peter C. W. Ho, “The Macrostructural Design and Logic of the Psalter”; James M. Hamilton Jr., “David’s Biblical Theology and Typology in the Psalms”, in David M. Howard Jr. and Andrew J. Schmutzer, eds., <i>Reading the Psalms Theologically</i> (Lexham). Summarized in our own words.</p>
 </div></section>`;
 
 const contact=()=>`<section class="band"><div class="wrap">

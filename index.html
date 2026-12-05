@@ -69,6 +69,17 @@ h3{font-size:24px}
 .gd summary{cursor:pointer;padding:16px 4px;min-height:44px;font-family:"EB Garamond",serif;font-size:20px;list-style:none;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}
 .gd summary::-webkit-details-marker{display:none}.gd summary::after{content:"+";margin-left:auto;font:400 22px/1 "Source Sans 3",sans-serif;color:var(--soft)}.gd[open] summary::after{content:"–"}
 .gd summary .rubric{margin:0}.gd .grp{margin-bottom:18px}
+.pmap{display:flex;gap:12px;margin-top:30px;align-items:stretch}
+.parc{flex-basis:0;border-top:3px solid var(--soft);padding-top:12px;display:flex;flex-direction:column}
+.parc.a1{border-top-color:var(--red)}.parc.a3{border-top-color:var(--gold)}
+.ptag{font-family:"EB Garamond",serif;font-size:23px;margin:0}.parc.a1 .ptag{color:var(--red)}.parc.a3 .ptag{color:var(--gold)}
+.pdesc{font-size:15px;line-height:1.5;color:var(--soft);margin:6px 0 14px}
+.pbooks{display:flex;gap:8px;margin-top:auto}
+.pbook{flex-basis:0;background:var(--panel);border-radius:8px;padding:12px;display:flex;flex-direction:column;gap:2px;text-decoration:none;color:var(--ink);min-height:44px}
+.pbook b{font:600 15px/1.2 "Source Sans 3",sans-serif}.pbook span{font-size:14px;color:var(--soft)}.pbook em{font-size:13px;color:var(--soft);margin-top:6px;line-height:1.35}
+a.pbook{border:1.5px solid var(--red)}a.pbook b{color:var(--red)}a.pbook:hover{background:var(--bg)}
+.gdb{padding:0 4px 18px;max-width:68ch}.gdb p{margin:0;line-height:1.65}
+@media(max-width:760px){.pmap{flex-direction:column;gap:22px}}
 .toc .rubric span{color:var(--soft);font-weight:400;margin-left:6px}
 .toc ol{list-style:none;padding:0;margin:8px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));column-gap:32px}
 .toc li{border-top:1px solid var(--line)}
@@ -463,16 +474,23 @@ const bookOne=()=>`<div class="frame">
 
 const psalter=()=>`<section class="band"><div class="wrap">
   <p class="rubric">The big picture</p><h1>The Psalter as a book</h1>
-  <p class="lede">The 150 psalms are not a random collection. They were arranged with care into five books, and reading a psalm in its place adds depth to what it says.</p>
-  <div class="cards" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))">${ARC.map((a,i)=>`<article class="card"${i===1?' style="border-top-color:var(--red)"':''}><p class="rubric">${esc(a[0])}</p><h3>${esc(a[1])}</h3><p>${esc(a[2])}</p></article>`).join('')}</div>
-  <div class="how" style="margin-top:44px">
-    <div><h3>A story about God’s promise to David</h3><p>Peter Ho argues that the Psalter has a deliberate overall design: three parallel sections (Book I, Books II–III, Books IV–V), each arranged around a center. Read together, the centers tell one story: the establishment of David’s kingship and the Zion temple, their fall, and their restoration in an ideal King and a Zion built by God himself. In Ho’s words, the book unfurls the Davidic covenant of 2 Samuel 7.</p></div>
-    <div><h3>The gateway: Psalms 1 and 2</h3><p>The first two psalms have no headings and stand together at the door, framed by “blessed” at the start of Psalm 1 and the end of Psalm 2. Ho shows they are built in parallel, strophe by strophe; Seth Postell and James Hamilton show how they introduce the King who keeps God’s law and rules from Zion.</p></div>
-    <div><h3>David’s story in five steps</h3><p>Ho finds the same arc in the five collections of psalms headed “of David”: David’s kingship established (Pss 3–41), broken (Pss 51–71), then a new, afflicted yet faithful Davidic figure (Pss 101–103), a priest-king who rules from Zion (Pss 108–110), and finally a praying David who stands for all God’s people (Pss 138–145) before he hands the kingship over to the LORD.</p></div>
-    <div><h3>Psalms that talk to each other</h3><p>Neighboring psalms share words and images on purpose. James Hamilton traces how Psalm 3 picks up Psalm 2’s “holy hill,” how Psalms 3 and 4 both lie down to sleep trusting God, and how the thread runs on to Psalm 8’s son of man. Hamilton argues that David understood himself as a pattern of the greater King to come.</p></div>
-    <div><h3>Why it matters for singing</h3><p>When a congregation sings David’s prayers in order, it is not only borrowing his words; it is following the story of God’s King, which the New Testament sees fulfilled in Jesus, the Son of David.</p></div>
+  <p class="lede">The 150 psalms are not a random collection. They were arranged with care into five books, and together the books tell one story: what became of God’s promise to David.</p>
+  <div class="pmap">
+   <div class="parc a1" style="flex-grow:41"><p class="ptag">Kingship established</p><p class="pdesc">David’s prayers in trouble; God upholds his king.</p>
+    <div class="pbooks"><a class="pbook" href="#book-one" style="flex-grow:41"><b>Book I</b><span>Psalms 1–41</span><em>Opens with the gateway, Psalms 1–2</em></a></div></div>
+   <div class="parc a2" style="flex-grow:48"><p class="ptag">Kingship broken</p><p class="pdesc">Laments over Jerusalem’s fall; Psalm 89 asks where God’s promise to David has gone.</p>
+    <div class="pbooks"><div class="pbook" style="flex-grow:31"><b>Book II</b><span>Psalms 42–72</span></div><div class="pbook" style="flex-grow:17"><b>Book III</b><span>Psalms 73–89</span></div></div></div>
+   <div class="parc a3" style="flex-grow:61"><p class="ptag">Kingship restored</p><p class="pdesc">The LORD reigns; an ideal King, afflicted yet victorious, and a Zion built by God.</p>
+    <div class="pbooks"><div class="pbook" style="flex-grow:17"><b>Book IV</b><span>Psalms 90–106</span></div><div class="pbook" style="flex-grow:44"><b>Book V</b><span>Psalms 107–150</span><em>Closes with the final Hallelujah, Psalms 146–150</em></div></div></div>
   </div>
-  <p style="margin-top:40px"><a class="btn" href="#book-one">See how Book I is arranged</a></p>
+  <p style="max-width:62ch;margin-top:28px;font-size:18px;line-height:1.65">So when a congregation sings the psalms in order, it is not only borrowing David’s words. It is following the story of God’s King, which the New Testament sees fulfilled in Jesus, the Son of David.</p>
+  <p style="margin-top:22px"><a class="btn" href="#book-one">See how Book I is arranged</a></p>
+  <h2 style="margin-top:56px">Going deeper</h2>
+  <div class="b1">
+   <details class="gd"><summary>Three sections, each with a center</summary><div class="gdb"><p>Peter Ho argues that the Psalter has a deliberate overall design: three parallel sections (Book I, Books II–III, Books IV–V), each arranged around a center. Read together, the centers tell the story above: David’s kingship and the Zion temple established, their fall, and their restoration in an ideal King and a Zion built by God himself. In Ho’s words, the book unfurls the Davidic covenant of 2 Samuel 7.</p></div></details>
+   <details class="gd"><summary>David’s story in five steps</summary><div class="gdb"><p>Ho finds the same arc in the five collections of psalms headed “of David”: David’s kingship established (Pss 3–41), broken (Pss 51–71), then a new, afflicted yet faithful Davidic figure (Pss 101–103), a priest-king who rules from Zion (Pss 108–110), and finally a praying David who stands for all God’s people (Pss 138–145) before he hands the kingship over to the LORD.</p></div></details>
+   <details class="gd"><summary>Psalms that talk to each other</summary><div class="gdb"><p>Neighboring psalms share words and images on purpose. James Hamilton traces how Psalm 3 picks up Psalm 2’s “holy hill,” how Psalms 3 and 4 both lie down to sleep trusting God, and how the thread runs on to Psalm 8’s son of man. Hamilton argues that David understood himself as a pattern of the greater King to come. Seth Postell shows how Psalms 1 and 2 together introduce that King, who keeps God’s law and rules from Zion.</p></div></details>
+  </div>
   <p class="src">Sources: Peter C. W. Ho, “The Macrostructural Design and Logic of the Psalter”; James M. Hamilton Jr., “David’s Biblical Theology and Typology in the Psalms”; Seth D. Postell, “Does the Book of Psalms Present a Divine Messiah?”, in David M. Howard Jr. and Andrew J. Schmutzer, eds., <i>Reading the Psalms Theologically</i> (Lexham). Summarized in our own words.</p>
 </div></section>`;
 

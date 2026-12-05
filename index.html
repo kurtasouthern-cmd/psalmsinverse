@@ -53,16 +53,22 @@ h3{font-size:24px}
 @media(prefers-reduced-motion:reduce){.cover{transition:none}}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px;margin-top:24px}
 .toc{margin-top:28px;display:grid;gap:28px}
-.frame{margin-top:22px;display:grid;gap:12px}
-.frame .rubric{margin:0}.frame h3{margin:4px 0 6px;font-size:19px}.frame p{margin:0}.frame .fg p:last-child,.fgate p:last-child{font-size:15.5px;line-height:1.5}
-.fgate{padding:12px 16px;background:var(--panel);border-radius:8px}
-.fout{border:2px solid var(--soft);border-radius:12px;padding:12px}
-.fin{border:2px solid var(--red);border-radius:10px;padding:12px;background:var(--panel)}
-.ftag{font:600 12px/1.2 "Source Sans 3",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);margin:0 0 10px!important}
+.frame{margin-top:28px;display:grid;gap:14px;max-width:860px}
+.frame .rubric{margin:0}.frame h3{margin:4px 0 6px;font-size:21px}.frame p{margin:0}.fc{font-size:15.5px;line-height:1.5;color:var(--soft)}
+.fgate{padding:14px 18px;background:var(--panel);border-radius:8px}
+.fout{border:2px solid var(--soft);border-radius:12px;padding:14px;display:grid;gap:14px}
+.fin{border:2px solid var(--red);border-radius:10px;padding:14px;background:var(--panel);display:grid;gap:14px}
+.ftag{font:600 12px/1.2 "Source Sans 3",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
 .fin>.ftag{color:var(--red)}
-.fsides{display:grid;gap:12px}
-.fg{padding:4px 6px}
-@media(min-width:900px){.fout>.fsides{grid-template-columns:1fr 2fr 1fr}.fin>.fsides{grid-template-columns:1fr 1fr}}
+.fg{padding:2px 6px}
+.flist{list-style:none;padding:0;margin:10px 0 0!important;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));column-gap:24px}
+.flist li{border-top:1px solid var(--line)}.flist a{display:flex;gap:10px;align-items:baseline;padding:9px 2px;text-decoration:none;color:var(--ink);font-family:"EB Garamond",serif;font-size:18px;min-height:44px;box-sizing:border-box}
+.flist a b{color:var(--red);font:600 14px/1 "Source Sans 3",sans-serif;min-width:20px}.flist a:hover{color:var(--red)}
+.soon{font-size:14px;color:var(--soft);font-style:italic;margin-top:8px!important}
+.gd{border-top:1px solid var(--line)}.gd:last-child{border-bottom:1px solid var(--line)}
+.gd summary{cursor:pointer;padding:16px 4px;min-height:44px;font-family:"EB Garamond",serif;font-size:20px;list-style:none;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}
+.gd summary::-webkit-details-marker{display:none}.gd summary::after{content:"+";margin-left:auto;font:400 22px/1 "Source Sans 3",sans-serif;color:var(--soft)}.gd[open] summary::after{content:"–"}
+.gd summary .rubric{margin:0}.gd .grp{margin-bottom:18px}
 .toc .rubric span{color:var(--soft);font-weight:400;margin-left:6px}
 .toc ol{list-style:none;padding:0;margin:8px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));column-gap:32px}
 .toc li{border-top:1px solid var(--line)}
@@ -415,7 +421,6 @@ const G1=[
  [13,'','','Night','Individual lament'],
  [14,'','','Day','Communal lament']];
 const groupOne=g=>`<article class="grp">
-  <p class="rubric">${g.name} · ${g.range}</p><h3>${esc(g.title)}</h3>
   <p class="swipe">Swipe sideways to see Psalms 3–14.</p><div class="scroll"><div class="g1">
     <div class="lab">Psalm</div>${G1.map(p=>HAVE.includes(p[0])?`<a class="ps num" href="#psalm-${p[0]}"><b>${p[0]}</b></a>`:`<span class="ps num${p[0]===8||p[0]===9?' mid':''}"><b>${p[0]}</b></span>`).join('')}
     <div class="lab">Heading</div><div class="cell span5 sup">${G1.slice(0,5).map(p=>`<span><i>${p[1]}</i>${esc(p[2])}</span>`).join('')}</div><div class="cell span7 dim">Headings here are not part of this pattern</div>
@@ -431,30 +436,29 @@ const groupOne=g=>`<article class="grp">
     <p>At the heart of the group, Psalms 8 and 9 turn from supplication to praise: the LORD’s majestic name over all the earth, and the LORD enthroned as Judge.</p>
   </div></article>`;
 
-const bookOne=()=>`<h2 style="margin-top:56px">The thread that holds Book I together</h2>
-  <p class="lede" style="margin-top:4px">Book I follows David, God’s anointed king, through trouble after trouble, and keeps asking who really reigns. Its four groups are arranged like a frame: lament on the outside, kingship at the heart.</p>
-  <div class="frame">
-   <div class="fgate"><p class="rubric">Psalms 1–2 · The gateway</p><p>The blessed man who delights in God’s teaching, and the King God sets on Zion. Everything that follows is about them.</p></div>
-   <div class="fout"><p class="ftag">Lament · how the king suffers</p>
-    <div class="fsides">
-     <div class="fg"><p class="rubric">Group 1 · Psalms 3–14</p><h3>The reign of man</h3><p>David cries out under enemies. At the center, Psalms 8–9: God crowns frail human beings to rule his world, and the LORD alone sits enthroned as Judge.</p></div>
-     <div class="fin"><p class="ftag">Kingship · who truly reigns</p>
-      <div class="fsides">
-       <div class="fg"><p class="rubric">Group 2 · Psalms 15–24</p><h3>The reign of the messianic King</h3><p>At the center, Psalm 19 loves God’s teaching, framed by the king psalms 18, 20 and 21: the blessed man and the King meet in one person.</p></div>
-       <div class="fg"><p class="rubric">Group 3 · Psalms 25–34</p><h3>The reign of the LORD</h3><p>At the center, Psalms 29–30: “The LORD sits enthroned as King forever,” and thanksgiving for his rescue. Behind every human king stands the true King.</p></div>
-      </div></div>
-     <div class="fg"><p class="rubric">Group 4 · Psalms 35–41</p><h3>The servant of the LORD</h3><p>At the center, Psalm 38: the king suffers, prays and waits. Book I ends not in triumph but in trust.</p></div>
-    </div></div>
-  </div>
-  <p style="max-width:68ch;margin-top:18px">Read from the outside in, Book I moves from the struggle of human rule to the heart of the matter: the LORD reigns, and he rules through a King who keeps his teaching. Read from beginning to end, it shows that King suffering as the LORD’s servant. The diagrams below show how each group is built around its center.</p>
-  <h2 style="margin-top:56px">Peter Ho’s divisions of Book I</h2>
-  <p class="lede" style="margin-top:4px">After the gateway of Psalm 1 (Torah) and Psalm 2 (kingship), Ho, adapting the structure of Gianni Barbiero, divides Book I into four groups. Each is arranged like a V: matching psalms on the outside, the main motif at the bottom center (in red).</p>
-  <div class="b1">${G.map(g=>{if(g.name==='Group 1')return groupOne(g);const D=Math.max(...g.ps.map(p=>p[1]));return `<article class="grp">
-    <p class="rubric">${g.name} · ${g.range}</p><h3>${esc(g.title)}</h3>
-    <div class="vee" style="grid-template-columns:repeat(${g.ps.length},minmax(0,1fr));grid-template-rows:repeat(${D+1},auto)">
+const GN={'Group 1':'The reign of man','Group 2':'The reign of the messianic King','Group 3':'The reign of the LORD','Group 4':'The servant of the LORD'};
+const grpBody=g=>{if(g.name==='Group 1')return groupOne(g);const D=Math.max(...g.ps.map(p=>p[1]));return `<article class="grp">
+        <div class="vee" style="grid-template-columns:repeat(${g.ps.length},minmax(0,1fr));grid-template-rows:repeat(${D+1},auto)">
     ${g.ps.map((p,i)=>{const c=p[1]===D&&D>0;const tag=HAVE.includes(p[0])?'a':'span';return `<${tag} class="ps${c?' mid':''}" ${tag==='a'?`href="#psalm-${p[0]}"`:''} style="grid-column:${i+1};grid-row:${p[1]+1}" title="Psalm ${p[0]}: ${esc(p[2])}"><b>${p[0]}</b><small>${esc(p[2])}</small></${tag}>`}).join('')}
     </div>
-    <p class="motif">${esc(g.motif)}</p><p>${esc(g.note)}</p></article>`}).join('')}</div>
+    <p class="motif">${esc(g.motif)}</p><p>${esc(g.note)}</p></article>`};
+const fl=(a,b)=>{const L=PS.filter(p=>p.n>=a&&p.n<=b);return L.length?`<ol class="flist">${L.map(p=>`<li><a href="#psalm-${p.n}"><b>${p.n}</b>${esc(p.title)}</a></li>`).join('')}</ol>`:`<p class="soon">Not yet sung</p>`};
+const fg=(r,h,c,a,b)=>`<div class="fg"><p class="rubric">${r}</p><h3>${h}</h3><p class="fc">${c}</p>${fl(a,b)}</div>`;
+const bookOne=()=>`<div class="frame">
+   <div class="fgate"><p class="rubric">Psalms 1–2 · The gateway</p><p class="fc">The blessed man who delights in God’s teaching, and the King God sets on Zion. Everything that follows is about them.</p>${fl(1,2)}</div>
+   <div class="fout"><p class="ftag">Lament · how the king suffers</p>
+     ${fg('Group 1 · Psalms 3–14','The reign of man','David cries out under enemies. At the center, Psalms 8–9: God crowns frail human beings to rule his world, and the LORD alone sits enthroned as Judge.',3,14)}
+     <div class="fin"><p class="ftag">Kingship · who truly reigns</p>
+       ${fg('Group 2 · Psalms 15–24','The reign of the messianic King','At the center, Psalm 19 loves God’s teaching, framed by the king psalms 18, 20 and 21: the blessed man and the King meet in one person.',15,24)}
+       ${fg('Group 3 · Psalms 25–34','The reign of the LORD','At the center, Psalms 29–30: “The LORD sits enthroned as King forever,” and thanksgiving for his rescue. Behind every human king stands the true King.',25,34)}
+     </div>
+     ${fg('Group 4 · Psalms 35–41','The servant of the LORD','At the center, Psalm 38: the king suffers, prays and waits. Book I ends not in triumph but in trust.',35,41)}
+   </div>
+  </div>
+  <p style="max-width:68ch;margin-top:18px">Read from the outside in, Book I moves from the struggle of human rule to the heart of the matter: the LORD reigns, and he rules through a King who keeps his teaching. Read from beginning to end, it shows that King suffering as the LORD’s servant.</p>
+  <h2 style="margin-top:56px">How each group is built</h2>
+  <p class="lede" style="margin-top:4px">Peter Ho, adapting Gianni Barbiero, shows that each group is arranged around a center (in red). Tap a group to see its pattern.</p>
+  <div class="b1">${G.map(g=>`<details class="gd"><summary><span class="rubric">${g.name} · ${g.range}</span> ${esc(GN[g.name])}</summary>${grpBody(g)}</details>`).join('')}</div>
   <p class="src" style="margin-top:16px">Adapted in our own words from Peter C. W. Ho’s modification of Gianni Barbiero’s structure of Book I (Figure 2.3 in <i>Reading the Psalms Theologically</i>). Labels give each psalm’s type as Ho marks it.</p>`;
 
 const psalter=()=>`<section class="band"><div class="wrap">
@@ -493,8 +497,7 @@ const about=()=>`<section class="band"><div class="wrap">
 </div></section>`;
 const bookPage=()=>`<section class="band"><div class="wrap">
   <p class="rubric">Psalms 1–41</p><h1>Book I</h1>
-  <p class="lede">The first book of the Psalter: the gateway of Psalms 1 and 2, then David’s prayers in trouble as God upholds his king. Here are the psalms sung so far, grouped as Peter Ho arranges the book.</p>
-  <div class="toc">${[['The gateway','Psalms 1–2',1,2],['Group 1 · Kingship and judgment','Psalms 3–14',3,14],['Group 2 · Cosmic and Torah praise','Psalms 15–24',15,24],['Group 3 · Kingship and temple hymns','Psalms 25–34',25,34],['Group 4 · A memorial','Psalms 35–41',35,41]].map(([g,r,a,b])=>{const L=PS.filter(p=>p.n>=a&&p.n<=b);return L.length?`<section><p class="rubric">${esc(g)} <span>${r}</span></p><ol>${L.map(p=>`<li><a href="#psalm-${p.n}"><b>${p.n}</b>${esc(p.title)}</a></li>`).join('')}</ol></section>`:''}).join('')}</div>
+  <p class="lede">The first book of the Psalter. It follows David, God’s anointed king, through trouble after trouble, and keeps asking who really reigns. Its groups are arranged like a frame: lament on the outside, kingship at the heart. Tap any psalm to open it.</p>
   ${bookOne()}
   <p class="src">Source: Peter C. W. Ho, “The Macrostructural Design and Logic of the Psalter,” in David M. Howard Jr. and Andrew J. Schmutzer, eds., <i>Reading the Psalms Theologically</i> (Lexham). Summarized in our own words.</p>
 </div></section>`;

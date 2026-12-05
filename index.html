@@ -315,9 +315,10 @@ const home=()=>`
   </div>
 </div></section>
 <section class="band" style="background:var(--panel)"><div class="wrap">
-  <h2>The psalms so far</h2>
-  <div class="cards">${PS.map(p=>`<article class="card"><p class="rubric">Psalm ${p.n}</p><h3>${esc(p.title)}</h3><p>${esc(p.idea)}</p><a class="more" href="#psalm-${p.n}">Read and sing Psalm ${p.n}</a></article>`).join('')}</div>
-  ${REF.map(r=>`<p style="margin-top:24px">New reflection: <a href="#reflection-${r.slug}">${esc(r.title)}</a>. ${esc(r.sub)}</p>`).join('')}
+  <h2>Start here</h2>
+  <div class="cards">${PS.filter(p=>p.n<=3).map(p=>`<article class="card"><p class="rubric">Psalm ${p.n}</p><h3>${esc(p.title)}</h3><p>${esc(p.idea)}</p><a class="more" href="#psalm-${p.n}">Read and sing Psalm ${p.n}</a></article>`).join('')}</div>
+  <p style="margin-top:28px"><a class="btn" href="#book-one">See all ${PS.length} psalms so far →</a></p>
+  ${REF.map(r=>`<p style="margin-top:24px">Reflection: <a href="#reflection-${r.slug}">${esc(r.title)}</a>. ${esc(r.sub)}</p>`).join('')}
 </div></section>
 <section class="band"><div class="wrap how">
   <div><h2>Why sing the Psalms?</h2><p>The Psalms were Israel’s hymnbook and the prayer book of Jesus. They give words for every season: praise, lament, trust, confession and longing. Singing them puts Scripture in the mouth, which is exactly what Psalm 1 calls meditation.</p></div>

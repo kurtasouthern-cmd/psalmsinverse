@@ -204,7 +204,7 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:15px}
 {
 const YT='https://www.youtube.com/@psalmsinverse';
 const PS=[
-{n:1,word:'ONE',title:'The Life That Is Blessed',video:'https://youtu.be/pVs0E_hwjLY',more:'Duane A. Garrett, <i>Psalms 1–72</i>',
+{n:1,word:'ONE',dl:true,title:'The Life That Is Blessed',video:'https://youtu.be/pVs0E_hwjLY',more:'Duane A. Garrett, <i>Psalms 1–72</i>',
  idea:'Two ways of life lie open, and they do not end in the same place. The one who delights in God’s teaching is planted and fruitful; the ungodly blow away like chaff.',
  intro:'Psalm 1 is the front door of the Psalter. Before any prayer or praise, it asks what kind of life you are choosing, and it shows where each road leads.',
  strophes:[
@@ -275,6 +275,7 @@ const psalm=p=>{
   <div class="words">${p.words.map(w=>`<div class="word"><b>${esc(w[0])}</b><i>Hebrew: ${esc(w[1])}</i><p>${esc(w[2])}</p></div>`).join('')}</div>
   <h2 style="margin-top:40px">To pray this week</h2>
   <ol class="pray">${p.pray.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>
+  ${p.dl?`<div class="talk"><h2>For worship leaders</h2><p>Key of B♭, 86 bpm. Every stanza uses the same chords.</p><div class="btns"><a class="btn" href="downloads/psalm-${p.n}-chord-chart.pdf" download>Chord chart (PDF)</a><a class="btn ghost" href="downloads/psalm-${p.n}-lead-sheet.pdf" download>Lead sheet (PDF)</a><a class="btn ghost" href="downloads/psalm-${p.n}.chordpro" download>ChordPro file</a></div><p class="addr">Spot a wrong chord or note? Email <a href="mailto:contact@psalmsinverse.com?subject=${encodeURIComponent('Psalm '+p.n+' chart')}">contact@psalmsinverse.com</a>.</p></div>`:''}
   <div class="talk"><h2>Share your thoughts</h2><p>Questions, reflections on this psalm, or how you used the hymn in your church: I would love to hear from you.</p><a class="btn" href="mailto:contact@psalmsinverse.com?subject=${encodeURIComponent('Psalm '+p.n+': '+p.title)}">Email me about Psalm ${p.n}</a><p class="addr">contact@psalmsinverse.com</p></div>
   ${REF.filter(r=>r.links.includes(p.n)).map(r=>`<p style="margin-top:28px"><b>Read more:</b> <a href="#reflection-${r.slug}">${esc(r.title)}</a>, a reflection on grace in Psalms ${r.psalms[0]}–${r.psalms[r.psalms.length-1]}.</p>`).join('')}
   <p class="src">Strophe divisions follow Samuel Terrien. The teaching draws on Allen P. Ross, <i>A Commentary on the Psalms</i>; Terrien, <i>The Psalms</i>; ${p.more?`${p.more}; `:''}and David M. Howard Jr. and Andrew J. Schmutzer, eds., <i>Reading the Psalms Theologically</i> (chapters by Peter C. W. Ho, James M. Hamilton Jr. and Seth D. Postell). Their insights are retold here in plain words; any mistakes are mine.</p>

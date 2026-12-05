@@ -91,6 +91,9 @@ a.pbook{border:1.5px solid var(--red)}a.pbook b{color:var(--red)}a.pbook:hover{b
 .hplay .player{border-radius:6px;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.18)}.hplay video{display:block;width:100%;aspect-ratio:16/9;background:#000}.hplay .cap{font-size:14px;color:var(--soft);margin:10px 0 0}.hplay .cap a{color:var(--red);font-weight:600;text-decoration:none}
 .story{display:grid;gap:6px;text-decoration:none;color:var(--ink);background:var(--panel);border-left:3px solid var(--red);border-radius:6px;padding:20px 24px;max-width:860px}.story .rubric{margin:0}.story .st{font-family:"EB Garamond",serif;font-size:clamp(21px,2.4vw,26px);line-height:1.3}.story .go{color:var(--red);font-weight:600;font-size:15px}.story:hover .st{color:var(--red)}
 .follow{margin-top:44px;max-width:62ch}.follow p{margin:8px 0 0}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.btns .btn,.btns .btn.ghost{margin-top:0;margin-left:0}
+.tlink{color:var(--red);font-weight:600;text-decoration:none;display:inline-flex;min-height:44px;align-items:center}
+.kq{margin:0;max-width:760px;border-left:3px solid var(--gold);padding:4px 0 4px 24px}.kq blockquote{margin:0;font-family:"EB Garamond",serif;font-style:italic;font-size:clamp(22px,2.6vw,28px);line-height:1.4}.kq figcaption{margin-top:12px;font-size:15px;color:var(--soft)}.kq figcaption a{color:var(--red);font-weight:600;text-decoration:none}
 .toc .rubric span{color:var(--soft);font-weight:400;margin-left:6px}
 .toc ol{list-style:none;padding:0;margin:8px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));column-gap:32px}
 .toc li{border-top:1px solid var(--line)}
@@ -355,19 +358,22 @@ const home=()=>`
   <div>
     <h1>Sing the Psalms, verse by verse</h1>
     <p class="lede">Each psalm is set as a hymn, one stanza for every verse, as close to the Hebrew as a singable meter allows. Here you will find the words, the shape of each psalm, and short teaching.</p>
-    <a class="btn" href="#psalm-1">Begin with Psalm 1</a> <a class="btn ghost" href="#book-one">See all ${PS.length} psalms</a>
+    <div class="btns"><a class="btn" href="#psalm-1">Begin with Psalm 1</a><a class="btn ghost" href="#book-one">See all ${PS.length} psalms</a></div>
     ${(()=>{const p=PS[PS.length-1];return `<p class="newest">Newest: <a href="#psalm-${p.n}">Psalm ${p.n}, ${esc(p.title)}</a></p>`})()}
     ${REF.map(r=>`<p class="newest" style="margin-top:4px">Reflection: <a href="#reflection-${r.slug}">${esc(r.title)}</a></p>`).join('')}
   </div>
   ${(()=>{const p=PS[0];return `<div class="hplay"><div class="player"><video controls preload="metadata" playsinline poster="videos/psalm-${p.n}.jpg" title="Psalm ${p.n} lyric video"><source src="videos/psalm-${p.n}.mp4" type="video/mp4">Your browser cannot play this video.</video></div><p class="cap">Start here: <a href="#psalm-${p.n}">Psalm ${p.n}, ${esc(p.title)}</a>. Press play and sing along.</p></div>`})()}
 </div></section>
+<section class="band"><div class="wrap">
+  <figure class="kq"><blockquote>“Psalms in Verse is my way of taking what I have learned in the Psalms and giving it back to the church in a form we can sing.”</blockquote><figcaption>Kurt Southern · <a href="#about">About the project</a></figcaption></figure>
+</div></section>
 <section class="band"><div class="wrap how">
   <div><h2>Why sing the Psalms?</h2><p>The Psalms were Israel’s hymnbook and the prayer book of Jesus. They give words for every season: praise, lament, trust, confession and longing. Singing them puts Scripture in the mouth, which is exactly what Psalm 1 calls meditation.</p></div>
-  <div><h2>How to use this site</h2><p>Read the big idea, then sing or read the hymn strophe by strophe with the teaching beside it. Finish with the questions to pray. Every page has the lyric video so a group can sing along.</p><a class="btn" href="#how-to-read">How to read a psalm</a></div>
+  <div><h2>How to use this site</h2><p>Read the big idea, sing the hymn with the teaching beside it, then pray. Every psalm has a lyric video so a group can sing along.</p><p><a class="tlink" href="#how-to-read">How to read a psalm →</a></p></div>
 </div></section>
 <section class="band"><div class="wrap">
   <a class="story" href="#the-psalter"><span class="rubric">The big picture</span><span class="st">The 150 psalms tell one story: what became of God’s promise to David.</span><span class="go">See the Psalter as a book →</span></a>
-  <div class="follow"><h2>Follow along</h2><p>A new psalm comes out regularly. Get each one by email, or subscribe on YouTube.</p><a class="btn" href="https://psalmsinverse.substack.com" target="_blank" rel="noopener">Get new psalms by email</a> <a class="btn ghost" href="${YT}" target="_blank" rel="noopener">Subscribe on YouTube</a></div>
+  <div class="follow"><h2>Follow along</h2><p>Get each new psalm by email as it’s released, or subscribe on YouTube.</p><div class="btns"><a class="btn" href="https://psalmsinverse.substack.com" target="_blank" rel="noopener">Get new psalms by email</a><a class="btn ghost" href="${YT}" target="_blank" rel="noopener">Subscribe on YouTube</a></div></div>
 </div></section>`;
 
 const psalm=p=>{

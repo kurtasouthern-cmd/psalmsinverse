@@ -59,6 +59,11 @@ h3{font-size:24px}
 .toc a{display:grid;grid-template-columns:44px minmax(0,1fr);align-items:baseline;gap:8px;padding:10px 0;min-height:44px;text-decoration:none;font:500 20px/1.25 "EB Garamond",serif}
 .toc a b{color:var(--red);font:600 15px/1 "Source Sans 3",sans-serif}
 .toc a:hover{color:var(--red)}
+.thread{list-style:none;margin:24px 0 0;padding:0 0 0 28px;position:relative;max-width:760px}
+.thread:before{content:"";position:absolute;left:8px;top:8px;bottom:8px;width:2px;background:var(--red)}
+.thread li{position:relative;padding:0 0 22px}
+.thread li:before{content:"";position:absolute;left:-26px;top:5px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:2px solid var(--red)}
+.thread h3{font-size:24px;margin:2px 0 6px}.thread p:not(.rubric){margin:0;color:var(--soft)}
 .card{border-top:2px solid var(--ink);padding-top:14px}
 .card p{margin:8px 0 0;color:var(--soft)}
 .card a.more{display:inline-block;margin-top:10px;color:var(--red);font-weight:600;text-decoration:none;min-height:44px;padding-top:10px}
@@ -421,7 +426,11 @@ const groupOne=g=>`<article class="grp">
     <p>At the heart of the group, Psalms 8 and 9 turn from supplication to praise: the LORD’s majestic name over all the earth, and the LORD enthroned as Judge.</p>
   </div></article>`;
 
-const bookOne=()=>`<h2 style="margin-top:56px">Peter Ho’s divisions of Book I</h2>
+const bookOne=()=>`<h2 style="margin-top:56px">The thread that holds Book I together</h2>
+  <p class="lede" style="margin-top:4px">Book I follows David, God’s anointed king, through trouble after trouble, and keeps asking who really reigns. Each of its groups has a center, and read in order the centers answer that question step by step.</p>
+  <ol class="thread"><li><p class="rubric">Psalms 1–2</p><h3>The gateway</h3><p>Two figures open the book: the blessed man who delights in God’s teaching, and the King God sets on Zion. Everything that follows is about them.</p></li><li><p class="rubric">Psalms 3–14</p><h3>The reign of man</h3><p>David cries out under enemies, yet at the center Psalm 8 marvels that God crowns frail human beings to rule his world.</p></li><li><p class="rubric">Psalms 15–24</p><h3>The reign of the messianic King</h3><p>At the center, Psalm 19 loves God’s teaching, framed by psalms about the king (18, 20, 21): the blessed man of Psalm 1 and the King of Psalm 2 meet in one person.</p></li><li><p class="rubric">Psalms 25–34</p><h3>The reign of the LORD</h3><p>At the center, Psalm 29: “The LORD sits enthroned as King forever.” Behind every human king stands the true King.</p></li><li><p class="rubric">Psalms 35–41</p><h3>The servant of the LORD</h3><p>At the center, Psalm 38: the king suffers, prays and waits. Book I ends not in triumph but in trust.</p></li></ol>
+  <p style="max-width:68ch;margin-top:18px">So Book I establishes David’s kingship, yet it already points beyond David: true rule belongs to the LORD, exercised through a King who keeps God’s teaching and suffers as his servant. The diagrams below show how each group is built around its center.</p>
+  <h2 style="margin-top:56px">Peter Ho’s divisions of Book I</h2>
   <p class="lede" style="margin-top:4px">After the gateway of Psalm 1 (Torah) and Psalm 2 (kingship), Ho divides Book I into four groups. Each is arranged like a V: matching psalms on the outside, the main motif at the bottom center (in red).</p>
   <div class="b1">${G.map(g=>{if(g.name==='Group 1')return groupOne(g);const D=Math.max(...g.ps.map(p=>p[1]));return `<article class="grp">
     <p class="rubric">${g.name} · ${g.range}</p><h3>${esc(g.title)}</h3>

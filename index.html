@@ -184,6 +184,11 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:15px}
 [hidden]{display:none!important}
 @media(max-width:760px){.hero,.strophe{grid-template-columns:minmax(0,1fr)}.fan{order:-1;height:300px}.cover{width:min(48%,200px)}.cover:nth-child(2){top:46%}}
 @media(max-width:600px){.phead{grid-template-columns:minmax(0,1fr)}.mini{display:none}}
+.flist li{border:0!important}.flist a{display:flex!important;align-items:center!important;gap:12px!important;background:#fff;border:1.5px solid var(--red);border-radius:10px;padding:10px 14px!important;margin:4px 0}
+.flist a .pl{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;font-size:12px;flex:none}
+.flist a b{min-width:0!important;margin-right:4px}.flist a em{margin-left:auto;font:600 14px/1 "Source Sans 3",sans-serif;color:var(--red);font-style:normal;white-space:nowrap}
+.flist a:hover{background:var(--panel)}
+.sungbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 22px}.sungbar .btn{margin:0}.sungbar span{font-weight:600;color:var(--soft);margin-right:4px}
 </style>
 </head>
 <body>
@@ -359,7 +364,7 @@ const grpBody=g=>{if(g.name==='Group 1')return groupOne(g);const D=Math.max(...g
     ${g.ps.map((p,i)=>{const c=p[1]===D&&D>0;const tag=HAVE.includes(p[0])?'a':'span';return `<${tag} class="ps${c?' mid':''}" ${tag==='a'?`href="#psalm-${p[0]}"`:''} style="grid-column:${i+1};grid-row:${p[1]+1}" title="Psalm ${p[0]}: ${esc(p[2])}"><b>${p[0]}</b><small>${esc(p[2])}</small></${tag}>`}).join('')}
     </div>${g.bands?`<div class="vbands" style="grid-template-columns:repeat(${g.ps.length},minmax(0,1fr))">${g.bands.map(b=>`<div class="cell band${b[3]?' red':''}" style="grid-column:${b[0]} / span ${b[1]}">${esc(b[2])}</div>`).join('')}</div>`:''}
     <p class="motif">${esc(g.motif)} <span class="gho">(Ho’s motif: ${esc(g.homotif)})</span></p><p>${esc(g.note)}</p></article>`};
-const fl=(a,b)=>{const L=PS.filter(p=>p.n>=a&&p.n<=b);return L.length?`<ol class="flist">${L.map(p=>`<li><a href="#psalm-${p.n}"><b>${p.n}</b>${esc(p.title)}</a></li>`).join('')}</ol>`:`<p class="soon">Not yet sung</p>`};
+const fl=(a,b)=>{const L=PS.filter(p=>p.n>=a&&p.n<=b);return L.length?`<ol class="flist">${L.map(p=>`<li><a href="#psalm-${p.n}"><span class="pl">▶</span><span><b>Psalm ${p.n}</b> ${esc(p.title)}</span><em>Sing →</em></a></li>`).join('')}</ol>`:`<p class="soon">Not yet sung</p>`};
 const fg=(r,h,c,a,b,ho)=>`<div class="fg"><p class="rubric">${r}</p><h3>${h}</h3>${ho?`<p class="hot">${ho}</p>`:''}<p class="fc">${c}</p>${fl(a,b)}</div>`;
 const bookOne=()=>`<div class="frame">
    <div class="fgate"><p class="rubric">Psalms 1–2 · The doorway</p><p class="fc">Two pictures open the whole book: a person who loves God’s word (Psalm 1), and the king God crowns in Jerusalem (Psalm 2). Everything that follows is about them.</p>${fl(1,2)}</div>
@@ -423,7 +428,8 @@ const about=()=>`<section class="band"><div class="wrap">
 </div></section>`;
 const bookPage=()=>`<section class="band"><div class="wrap">
   <p class="rubric">Psalms 1–41</p><h1>Book I</h1>
-  <p class="lede">Mostly David’s prayers while enemies hunt him. Its songs are grouped like a picture frame: songs of trouble around the outside, songs about God’s King at the heart. Tap any psalm to open it.</p>
+  <p class="lede">Mostly David’s prayers while enemies hunt him. Its songs are grouped like a picture frame: songs of trouble around the outside, songs about God’s King at the heart. Sung psalms have a red play button; tap one to sing along.</p>
+  <div class="sungbar"><span>Sung so far:</span>${PS.map(p=>`<a class="btn" href="#psalm-${p.n}">▶ Psalm ${p.n}: ${esc(p.title)}</a>`).join('')}</div>
   ${bookOne()}
   <p class="src">Source: Peter C. W. Ho, “The Macrostructural Design and Logic of the Psalter,” Figure 2.3, his adaptation of Gianni Barbiero’s structure of Book I, in David M. Howard Jr. and Andrew J. Schmutzer, eds., <i>Reading the Psalms Theologically</i> (Lexham). Summarized in our own words; each psalm’s type is Ho’s, put in plain words.</p>
 </div></section>`;

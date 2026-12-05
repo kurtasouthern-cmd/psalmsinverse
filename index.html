@@ -135,6 +135,7 @@ a.pbook{border:1.5px solid var(--red)}a.pbook b{color:var(--red)}a.pbook:hover{b
 .notes p{margin:0 0 12px;max-width:62ch}.notes blockquote{margin:14px 0 16px;padding:2px 0 2px 16px;border-left:3px solid var(--gold)}.notes blockquote p{font-family:"EB Garamond",serif;font-style:italic;font-size:18px;line-height:1.45;margin:0 0 8px}.notes blockquote cite{display:block;font-style:normal;font-size:13px;color:var(--soft)}
 .selah{font:italic 17px "EB Garamond",serif;color:var(--red);margin:0 0 18px}
 .words{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px;margin-top:12px}
+.room h3{font:600 19px "EB Garamond",serif;margin:18px 0 4px}.room h3:first-child{margin-top:8px}
 .word{background:var(--panel);padding:16px;border-radius:6px}
 .word b{font:600 20px "EB Garamond",serif;display:block}
 .word i{color:var(--soft);font-size:15px}
@@ -209,7 +210,7 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:15px}
 {
 const YT='https://www.youtube.com/@psalmsinverse';
 const PS=[
-{n:1,word:'ONE',dl:{key:'Key of B♭, 86 bpm',lead:true},title:'The Life That Is Blessed',video:'https://youtu.be/pVs0E_hwjLY',more:'Duane A. Garrett, <i>Psalms 1–72</i>',
+{n:1,word:'ONE',room:[['Walk, stand, sit (verse 1)','Garrett hears the three verbs as one picture: close company with evil in every posture of life. Ross sees a slide that worsens step by step, from taking the ungodly’s advice, to lingering on their road, to sitting down among the scoffers. The hymn follows Ross.'],['What “meditate” means (verse 2)','All three hear a low murmur in the Hebrew word. Garrett pictures Scripture read aloud under the breath. Terrien thinks the word first meant a wordless sound of deep feeling, like a sigh or a dove’s cooing. Ross stresses words held in memory and spoken over day and night. “He murmurs it beneath his breath” leaves room for all three.'],['Which judgment (verse 5)','Garrett sees a beaten enemy left lying in the dust while others are raised and pardoned, a truth for now and for the last day. Terrien thinks it first meant a court case the wicked could not win. Ross takes it as the final judgment. The hymn borrows Terrien’s courtroom word, “acquitted,” and sings Ross’s meaning.']],dl:{key:'Key of B♭, 86 bpm',lead:true},title:'The Life That Is Blessed',video:'https://youtu.be/pVs0E_hwjLY',more:'Duane A. Garrett, <i>Psalms 1–72</i>',
  idea:'Two ways of life lie open, and they do not end in the same place. The one who delights in God’s teaching is planted and fruitful; the ungodly blow away like chaff.',
  intro:'Psalm 1 is the front door of the Psalter. Before any prayer or praise, it asks what kind of life you are choosing, and it shows where each road leads.',
  strophes:[
@@ -278,6 +279,7 @@ const psalm=p=>{
   <p class="cap">Lyric video: sing along with the words on screen. <a href="${YT}" target="_blank" rel="noopener">Subscribe on YouTube for each new psalm →</a></p>
   <p class="idea">${esc(p.idea)}</p>
   ${p.strophes.map(st).join('')}
+  ${p.room?`<h2 style="margin-top:40px">Room for another reading</h2><div class="notes room">${p.room.map(r=>`<h3>${esc(r[0])}</h3><p>${esc(r[1])}</p>`).join('')}</div>`:''}
   <h2 style="margin-top:40px">Where it sits in the Psalter</h2>
   <div class="notes">${p.book.map(x=>`<p>${esc(x)}</p>`).join('')}<p><a href="#the-psalter">How the whole book of Psalms fits together →</a></p></div>
   <h2 style="margin-top:40px">Words worth knowing</h2>

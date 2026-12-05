@@ -88,6 +88,9 @@ a.pbook{border:1.5px solid var(--red)}a.pbook b{color:var(--red)}a.pbook:hover{b
 .pbook i.dv{display:block;font-style:normal;font-size:13px;line-height:1.35;color:var(--ink);border-left:2px solid var(--gold);padding-left:7px;margin-top:8px}
 .dnote{max-width:68ch;margin:18px 0 0;font-size:15px;color:var(--soft);line-height:1.55}.dnote i.dv{font-style:normal;font:600 12px/1 "Source Sans 3",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);border-left:2px solid var(--gold);padding-left:7px;margin-right:6px}
 .pbooks{align-items:stretch}
+.hplay .player{border-radius:6px;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.18)}.hplay video{display:block;width:100%;aspect-ratio:16/9;background:#000}.hplay .cap{font-size:14px;color:var(--soft);margin:10px 0 0}.hplay .cap a{color:var(--red);font-weight:600;text-decoration:none}
+.story{display:grid;gap:6px;text-decoration:none;color:var(--ink);background:var(--panel);border-left:3px solid var(--red);border-radius:6px;padding:20px 24px;max-width:860px}.story .rubric{margin:0}.story .st{font-family:"EB Garamond",serif;font-size:clamp(21px,2.4vw,26px);line-height:1.3}.story .go{color:var(--red);font-weight:600;font-size:15px}.story:hover .st{color:var(--red)}
+.follow{margin-top:44px;max-width:62ch}.follow p{margin:8px 0 0}
 .toc .rubric span{color:var(--soft);font-weight:400;margin-left:6px}
 .toc ol{list-style:none;padding:0;margin:8px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));column-gap:32px}
 .toc li{border-top:1px solid var(--line)}
@@ -173,7 +176,7 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:15px}
 <main id="view"></main>
 
 <footer class="band"><div class="wrap">
-  Psalms in Verse sets each psalm as a congregational hymn, one stanza for each verse, kept as close to the Hebrew as the meter allows. Teaching draws on Allen P. Ross, <i>A Commentary on the Psalms</i> (Kregel), Samuel Terrien, <i>The Psalms: Strophic Structure and Theological Commentary</i> (Eerdmans); and David M. Howard Jr. and Andrew J. Schmutzer, eds., <i>Reading the Psalms Theologically</i> (Lexham). Write to <a href="#contact">contact@psalmsinverse.com</a> · Watch all the lyric videos in order on <a href="https://www.youtube.com/playlist?list=PLQ3eivt0JZkM">YouTube</a>.
+  Teaching draws on Allen P. Ross, <i>A Commentary on the Psalms</i>; Samuel Terrien, <i>The Psalms</i>; and <i>Reading the Psalms Theologically</i>, ed. David M. Howard Jr. and Andrew J. Schmutzer. <a href="#contact">contact@psalmsinverse.com</a> · <a href="https://www.youtube.com/playlist?list=PLQ3eivt0JZkM">YouTube</a> · <a href="https://psalmsinverse.substack.com">Substack</a>
 </div></footer>
 
 <script>
@@ -350,19 +353,21 @@ const view=document.getElementById('view');
 const home=()=>`
 <section class="band"><div class="wrap hero">
   <div>
-    <h1>Psalms in Verse</h1>
+    <h1>Sing the Psalms, verse by verse</h1>
     <p class="lede">Each psalm is set as a hymn, one stanza for every verse, as close to the Hebrew as a singable meter allows. Here you will find the words, the shape of each psalm, and short teaching.</p>
     <a class="btn" href="#psalm-1">Begin with Psalm 1</a> <a class="btn ghost" href="#book-one">See all ${PS.length} psalms</a>
     ${(()=>{const p=PS[PS.length-1];return `<p class="newest">Newest: <a href="#psalm-${p.n}">Psalm ${p.n}, ${esc(p.title)}</a></p>`})()}
     ${REF.map(r=>`<p class="newest" style="margin-top:4px">Reflection: <a href="#reflection-${r.slug}">${esc(r.title)}</a></p>`).join('')}
   </div>
-  <div class="fan" aria-label="Psalms 1 and 2, the gateway to the Psalter">
-    ${PS.filter(p=>p.n<=2).map(p=>`<a class="cover" href="#psalm-${p.n}"><img src="videos/cover-psalm-${p.n}.jpg" alt="Psalm ${p.n}: ${esc(p.title)}" width="600" height="600"></a>`).join('')}
-  </div>
+  ${(()=>{const p=PS[0];return `<div class="hplay"><div class="player"><video controls preload="metadata" playsinline poster="videos/psalm-${p.n}.jpg" title="Psalm ${p.n} lyric video"><source src="videos/psalm-${p.n}.mp4" type="video/mp4">Your browser cannot play this video.</video></div><p class="cap">Start here: <a href="#psalm-${p.n}">Psalm ${p.n}, ${esc(p.title)}</a>. Press play and sing along.</p></div>`})()}
 </div></section>
 <section class="band"><div class="wrap how">
   <div><h2>Why sing the Psalms?</h2><p>The Psalms were Israel’s hymnbook and the prayer book of Jesus. They give words for every season: praise, lament, trust, confession and longing. Singing them puts Scripture in the mouth, which is exactly what Psalm 1 calls meditation.</p></div>
   <div><h2>How to use this site</h2><p>Read the big idea, then sing or read the hymn strophe by strophe with the teaching beside it. Finish with the questions to pray. Every page has the lyric video so a group can sing along.</p><a class="btn" href="#how-to-read">How to read a psalm</a></div>
+</div></section>
+<section class="band"><div class="wrap">
+  <a class="story" href="#the-psalter"><span class="rubric">The big picture</span><span class="st">The 150 psalms tell one story: what became of God’s promise to David.</span><span class="go">See the Psalter as a book →</span></a>
+  <div class="follow"><h2>Follow along</h2><p>A new psalm comes out regularly. Get each one by email, or subscribe on YouTube.</p><a class="btn" href="https://psalmsinverse.substack.com" target="_blank" rel="noopener">Get new psalms by email</a> <a class="btn ghost" href="${YT}" target="_blank" rel="noopener">Subscribe on YouTube</a></div>
 </div></section>`;
 
 const psalm=p=>{

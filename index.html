@@ -266,7 +266,7 @@ const psalm=p=>{
     <p class="lede">${esc(p.intro)}</p>
   </div><img class="mini" src="videos/cover-psalm-${p.n}.jpg" alt="" width="600" height="600"></div>
   <div class="player"><video controls preload="metadata" playsinline poster="videos/psalm-${p.n}.jpg" title="Psalm ${p.n} lyric video"><source src="videos/psalm-${p.n}.mp4" type="video/mp4">Your browser cannot play this video.</video></div>
-  <p class="cap">Lyric video: sing along with the words on screen. <a href="https://www.youtube.com/playlist?list=PLQ3eivt0JZkM">Watch the whole series on YouTube →</a></p>
+  <p class="cap">Lyric video: sing along with the words on screen. <a href="${YT}" target="_blank" rel="noopener">Subscribe on YouTube for each new psalm →</a></p>
   <p class="idea">${esc(p.idea)}</p>
   ${p.strophes.map(st).join('')}
   <h2 style="margin-top:40px">Where it sits in the Psalter</h2>
@@ -302,7 +302,7 @@ const how=()=>`<section class="band"><div class="wrap">
   <h2 style="margin-top:56px">How the hymns are written</h2>
   <div class="how" style="margin-top:12px">
     <div><p>Every hymn here is in Common Meter, the rhythm of “Amazing Grace”: four lines of 8, 6, 8 and 6 syllables. Any congregation can sing it, and many familiar tunes fit. Each verse of the psalm becomes one stanza, kept as close to the Hebrew as a singable rhythm allows.</p></div>
-    <div class="meter">How blest the man who does not walk<span>8</span><br>As the ungodly guide,<span>6</span><br>Nor stand upon the sinners’ road,<span>8</span><br>Nor sit where scoffers bide!<span>6</span></div>
+    <div class="meter">How blest the man who will not walk<span>8</span><br>The way the godless guide,<span>6</span><br>Nor linger on the sinners’ road,<span>8</span><br>Nor sit at scoffers’ side.<span>6</span></div>
   </div>
   <div class="story" style="margin-top:48px;display:block"><p class="rubric" style="margin:0">Try it</p><p class="st" style="margin:6px 0 10px">Start with Psalm 1.</p><ol class="tryit"><li>Read it slowly. Find the two ways: the one who loves God’s word, and the wicked.</li><li>Notice the pictures: a tree by streams of water, chaff blown by the wind.</li><li>Ask what it is inviting you to: where are you planted?</li><li>Then press play and sing it.</li></ol><a class="btn" href="#psalm-1">Open Psalm 1</a></div>
 </div></section>`;
@@ -392,7 +392,7 @@ const psalter=()=>`<section class="band"><div class="wrap">
   <p class="dnote">Why does David come back after his prayers “are ended”? The later psalms “of David” are not more of his life story. They use his voice for the King God promised from David’s family. This thread follows Bible scholar Peter Ho.</p>
   <p style="max-width:62ch;margin-top:28px;font-size:18px;line-height:1.65">So singing the psalms in order is more than borrowing David’s words. It is following the story of God’s promised King, the story Christians see fulfilled in Jesus, “the son of David” (Matthew 1:1).</p>
   <p style="margin-top:22px"><a class="btn" href="#book-one">Explore Book I, Psalms 1–41</a></p>
-  <p style="max-width:62ch;margin-top:40px;font-size:18px;line-height:1.65">As each new psalm is sung, it takes its place in its book. Start at the beginning with <a href="#psalm-1">Psalm 1</a>, or hear the newest, <a href="#psalm-${PS[PS.length-1].n}">Psalm ${PS[PS.length-1].n}: ${esc(PS[PS.length-1].title)}</a>.</p>
+  <p style="max-width:62ch;margin-top:40px;font-size:18px;line-height:1.65">As each new psalm is sung, it takes its place in its book. ${PS.length>1?`Start at the beginning with <a href="#psalm-1">Psalm 1</a>, or hear the newest, <a href="#psalm-${PS[PS.length-1].n}">Psalm ${PS[PS.length-1].n}: ${esc(PS[PS.length-1].title)}</a>.`:`Start with <a href="#psalm-1">Psalm 1: ${esc(PS[0].title)}</a>.`}</p>
   <p class="src">Source: Peter C. W. Ho, “The Macrostructural Design and Logic of the Psalter,” in David M. Howard Jr. and Andrew J. Schmutzer, eds., <i>Reading the Psalms Theologically</i> (Lexham). Summarized in our own words.</p>
 </div></section>`;
 
@@ -414,7 +414,7 @@ const about=()=>`<section class="band"><div class="wrap">
   </div>
   <div class="how" style="margin-top:44px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));max-width:980px">
     <div><h3>What this is</h3><p>Each psalm becomes a hymn a congregation can sing: one stanza for every verse, written in Common Meter, the rhythm of “Amazing Grace,” and kept as close to the Hebrew as a singable rhythm allows, with nothing added. Each psalm comes with a lyric video and short teaching on what it means. <a href="#how-to-read">How to read a psalm →</a></p></div>
-    <div><h3>How the music is made</h3><p>The words are mine. The recordings are produced with an AI music tool, from my lyrics and arrangement directions, so every hymn can be heard and sung along with now, while churches and musicians make their own versions.</p></div>
+    <div><h3>How the music is made</h3><p>The words are mine, written with AI-assisted drafting. The recordings are produced with an AI music tool, from my lyrics and arrangement directions, so every hymn can be heard and sung along with now, while churches and musicians make their own versions.</p></div>
     <div><h3>How the teaching is made</h3><p>Every psalm is read with Allen P. Ross’s <i>A Commentary on the Psalms</i>, Duane A. Garrett’s <i>Psalms 1–72</i> and Samuel Terrien’s <i>The Psalms</i>, whose divisions of each psalm into sections shape each hymn. The big story of the Psalms follows Peter C. W. Ho’s chapter in <i>Reading the Psalms Theologically</i>, edited by David M. Howard Jr. and Andrew J. Schmutzer. The notes summarize their work in plain words.</p></div>
     <div><h3>What inspired it</h3><p>Three works got me started. James Vasquez’s <a href="https://www.westbowpress.com/en/bookstore/bookdetails/321612-the-psalms-in-verse" target="_blank" rel="noopener"><i>The Psalms – In Verse</i></a> sets all 150 psalms in rhyming, metered verse. Poor Bishop Hooper’s <a href="https://www.everypsalm.com" target="_blank" rel="noopener">EveryPsalm</a> project gave every psalm its own song, one each week for nearly three years. And John Keble’s <a href="https://commons.ptsem.edu/id/vermso00kebl" target="_blank" rel="noopener"><i>The Psalter, or Psalms of David: In English Verse</i></a> (1839) set the Psalms to tunes a congregation already knew.</p></div>
   </div>

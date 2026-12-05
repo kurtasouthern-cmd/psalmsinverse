@@ -189,7 +189,7 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:15px}
 .flist a .pl{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;font-size:12px;flex:none}
 .flist a b{min-width:0!important;margin-right:4px}.flist a em{margin-left:auto;font:600 14px/1 "Source Sans 3",sans-serif;color:var(--red);font-style:normal;white-space:nowrap}
 .flist a:hover{background:var(--panel)}
-.sungbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 22px}.sungbar .btn{margin:0}.sungbar span{font-weight:600;color:var(--soft);margin-right:4px}
+.sungbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:4px 0 22px}.sungbar span{font-weight:600;color:var(--soft);margin-right:4px;font-size:15px}.sungbar .chip{display:inline-flex;align-items:center;gap:7px;padding:4px 12px 4px 5px;border:1px solid var(--red);border-radius:999px;color:var(--red);font-weight:600;font-size:15px;text-decoration:none;background:transparent}.sungbar .chip i{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--red);color:#fff;font-style:normal;font-size:10px;padding-left:2px;box-sizing:border-box}.sungbar .chip:hover{background:color-mix(in srgb,var(--red) 10%,transparent)}
 </style>
 </head>
 <body>
@@ -464,7 +464,7 @@ const about=()=>`<section class="band"><div class="wrap">
 const bookPage=()=>`<section class="band"><div class="wrap">
   <p class="rubric">Psalms 1–41</p><h1>Book I</h1>
   <p class="lede">Mostly David’s prayers while enemies hunt him. Its songs are grouped like a picture frame: songs of trouble around the outside, songs about God’s King at the heart. Sung psalms have a red play button; tap one to sing along.</p>
-  <div class="sungbar"><span>Sung so far:</span>${PS.map(p=>`<a class="btn" href="#psalm-${p.n}">▶ Psalm ${p.n}: ${esc(p.title)}</a>`).join('')}</div>
+  <div class="sungbar"><span>Sung so far:</span>${PS.map(p=>`<a class="chip" href="#psalm-${p.n}" title="${esc(p.title)}"><i>▶</i>Psalm ${p.n}</a>`).join('')}</div>
   ${bookOne()}
   <p class="src">Source: Peter C. W. Ho, “The Macrostructural Design and Logic of the Psalter,” Figure 2.3, his adaptation of Gianni Barbiero’s structure of Book I, in David M. Howard Jr. and Andrew J. Schmutzer, eds., <i>Reading the Psalms Theologically</i> (Lexham). Summarized in our own words; each psalm’s type is Ho’s, put in plain words.</p>
 </div></section>`;

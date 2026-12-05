@@ -190,7 +190,7 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:15px}
 <header class="top"><div class="wrap">
   <a class="brand" href="#home">Psalms in Verse</a>
   <nav class="scroll" aria-label="Pages">
-    <a href="#home">Home</a><a href="#the-psalter">The big story</a><a href="#book-one">Book I</a><a href="#how-to-read">How to read a psalm</a><a href="#app">App</a><a href="#about">About</a><a href="#contact">Contact</a>
+    <a href="#home">Home</a><a href="#hymns">Hymns</a><a href="#the-psalter">The big story</a><a href="#book-one">Book I</a><a href="#how-to-read">How to read a psalm</a><a href="#app">App</a><a href="#about">About</a><a href="#contact">Contact</a>
   </nav>
 </div></header>
 
@@ -236,7 +236,7 @@ const home=()=>`
   <div>
     <h1>Sing the Psalms, verse by verse</h1>
     <p class="lede">Each psalm is set as a hymn, one stanza for every verse, as close to the Hebrew as a singable meter allows. Here you will find the words, the shape of each psalm, and short teaching.</p>
-    <div class="btns"><a class="btn" href="#psalm-1">Begin with Psalm 1</a><a class="btn ghost" href="#book-one">${PS.length>1?`See all ${PS.length} psalms`:`Explore Book I`}</a></div>
+    <div class="btns"><a class="btn" href="#psalm-1">Begin with Psalm 1</a><a class="btn ghost" href="#hymns">All hymns</a></div>
     ${(()=>{const p=PS[PS.length-1];if(PS.length<2)return '';return `<p class="newest">Newest: <a href="#psalm-${p.n}">Psalm ${p.n}, ${esc(p.title)}</a></p>`})()}
     ${REF.map(r=>`<p class="newest" style="margin-top:4px">Reflection: <a href="#reflection-${r.slug}">${esc(r.title)}</a></p>`).join('')}
   </div>
@@ -438,13 +438,19 @@ const app=()=>`<section class="band"><div class="wrap">
   </div>
 </div></section>`;
 const refBody=b=>b.map(x=>x.t==='p'?`<p>${esc(x.x)}</p>`:x.t==='h'?`<h2>${esc(x.x)}</h2>`:`<blockquote>${x.st.map(st=>`<p>${st.map(esc).join('<br>')}</p>`).join('')}${x.c?`<cite>${esc(x.c)}</cite>`:''}</blockquote>`).join('');
-const routes={'app':app,'book-one':bookPage,'home':home,'how-to-read':how,'the-psalter':psalter,'contact':contact,'about':about};
+const hymns=()=>`<section class="band"><div class="wrap">
+  <p class="rubric">Sing along</p><h1>The hymns</h1>
+  <p class="lede">Every psalm sung so far, newest first. Each one has a lyric video, the words, short teaching and chords for your band.</p>
+  <div class="rlist">${PS.slice().reverse().map(p=>`<a class="rcard" href="#psalm-${p.n}"><img src="videos/cover-psalm-${p.n}.jpg" alt="Psalm ${p.n} cover" loading="lazy"><div><p class="rubric">Psalm ${p.n}</p><h3>${esc(p.title)}</h3><p>${esc(p.intro)}</p><span class="more">Sing Psalm ${p.n} →</span></div></a>`).join('')}</div>
+  <p class="soonr" style="margin-top:28px;color:var(--soft)">More psalms are on the way. <a href="${YT}" target="_blank" rel="noopener">Subscribe on YouTube</a> to hear each one as it is released.</p>
+</div></section>`;
+const routes={'hymns':hymns,'app':app,'book-one':bookPage,'home':home,'how-to-read':how,'the-psalter':psalter,'contact':contact,'about':about};
 PS.forEach(p=>routes['psalm-'+p.n]=()=>psalm(p));
 const render=()=>{
   const h=(location.hash||'#home').slice(1);
   const key=routes[h]?h:'home';
   view.innerHTML=routes[key]();
-  document.querySelectorAll('header nav a').forEach(a=>{if(a.getAttribute('href')==='#'+(key.startsWith('psalm-')?'book-one':key.startsWith('reflection-')?'reflections':key))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  document.querySelectorAll('header nav a').forEach(a=>{if(a.getAttribute('href')==='#'+(key.startsWith('psalm-')?'hymns':key.startsWith('reflection-')?'reflections':key))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   window.scrollTo(0,0);
 };
 window.addEventListener('hashchange',render);

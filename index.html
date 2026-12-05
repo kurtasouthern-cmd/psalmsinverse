@@ -94,6 +94,8 @@ a.pbook{border:1.5px solid var(--red)}a.pbook b{color:var(--red)}a.pbook:hover{b
 .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.btns .btn,.btns .btn.ghost{margin-top:0;margin-left:0}
 .tlink{color:var(--red);font-weight:600;text-decoration:none;display:inline-flex;min-height:44px;align-items:center}
 .kq{margin:0;max-width:760px;border-left:3px solid var(--gold);padding:4px 0 4px 24px}.kq blockquote{margin:0;font-family:"EB Garamond",serif;font-style:italic;font-size:clamp(22px,2.6vw,28px);line-height:1.4}.kq figcaption{margin-top:12px;font-size:15px;color:var(--soft)}.kq figcaption a{color:var(--red);font-weight:600;text-decoration:none}
+.story .sd{font-size:16px;line-height:1.55;color:var(--soft);max-width:62ch}
+.story .ref{font-style:normal;font-size:13.5px;color:var(--red);white-space:nowrap}
 .toc .rubric span{color:var(--soft);font-weight:400;margin-left:6px}
 .toc ol{list-style:none;padding:0;margin:8px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));column-gap:32px}
 .toc li{border-top:1px solid var(--line)}
@@ -372,7 +374,7 @@ const home=()=>`
   <div><h2>How to use this site</h2><p>Read the big idea, sing the hymn with the teaching beside it, then pray. Every psalm has a lyric video so a group can sing along.</p><p><a class="tlink" href="#how-to-read">How to read a psalm →</a></p></div>
 </div></section>
 <section class="band"><div class="wrap">
-  <a class="story" href="#the-psalter"><span class="rubric">The big picture</span><span class="st">The 150 psalms tell one story: what became of God’s promise to David.</span><span class="go">See the Psalter as a book →</span></a>
+  <a class="story" href="#the-psalter"><span class="rubric">The big picture</span><span class="st">The Psalms are songs from the middle of a story.</span><span class="sd">The Bible tells how God made a good world <i class="ref">(Genesis 1–2)</i>, how people turned from him and it went wrong <i class="ref">(Genesis 3)</i>, and how God set out to put it right. He chose a people, Israel, to bring blessing to all nations <i class="ref">(Genesis 12:1–3)</i>, and he promised their king, David, that a king from his family would one day rule forever <i class="ref">(2 Samuel 7:12–16)</i>. Israel’s kings failed and the kingdom fell <i class="ref">(2 Kings 25)</i>. The Psalms are the songs God’s people sang along the way, in praise, in trouble, and in hope of that coming King. Christians believe the promise was kept in Jesus, “the son of David” <i class="ref">(Matthew 1:1; Luke 1:32–33)</i>.</span><span class="go">See the whole story →</span></a>
   <div class="follow"><h2>Follow along</h2><p>Get each new psalm by email as it’s released, or subscribe on YouTube.</p><div class="btns"><a class="btn" href="https://psalmsinverse.substack.com" target="_blank" rel="noopener">Get new psalms by email</a><a class="btn ghost" href="${YT}" target="_blank" rel="noopener">Subscribe on YouTube</a></div></div>
 </div></section>`;
 
@@ -493,7 +495,7 @@ const bookOne=()=>`<div class="frame">
 
 const psalter=()=>`<section class="band"><div class="wrap">
   <p class="rubric">The big picture</p><h1>The Psalter as a book</h1>
-  <p class="lede">The 150 psalms are not a random collection. They were arranged with care into five books, and together the books tell one story: what became of God’s promise to David.</p>
+  <p class="lede">The 150 psalms are not a random collection. They were arranged with care into five books, and together the books tell one story. Long ago God promised King David that a king from his family would reign forever (2 Samuel 7). The Psalms follow what happened next.</p>
   <div class="pmap">
    <div class="parc a1" style="flex-grow:41"><p class="ptag">Kingship established</p><p class="pdesc">David’s prayers in trouble; God upholds his king.</p>
     <div class="pbooks"><a class="pbook" href="#book-one" style="flex-grow:41"><b>Book I</b><span>Psalms 1–41</span><em>Opens with the gateway, Psalms 1–2</em><i class="dv">David, Pss 3–41: a king God sets up</i></a></div></div>

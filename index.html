@@ -80,6 +80,14 @@ h3{font-size:24px}
 a.pbook{border:1.5px solid var(--red)}a.pbook b{color:var(--red)}a.pbook:hover{background:var(--bg)}
 .gdb{padding:0 4px 18px;max-width:68ch}.gdb p{margin:0;line-height:1.65}
 @media(max-width:760px){.pmap{flex-direction:column;gap:22px}}
+.dsteps{list-style:none;padding:0;margin:22px 0 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.dsteps li{background:var(--panel);border-radius:8px;padding:14px 14px 16px;position:relative}
+.dsteps .dn{display:inline-flex;width:28px;height:28px;border-radius:50%;background:var(--red);color:#fff;font:600 14px/1 "Source Sans 3",sans-serif;align-items:center;justify-content:center;margin-bottom:8px}
+.dsteps .rubric{margin:0}.dsteps h3{margin:4px 0 6px;font-size:19px}.dsteps li>p:last-child{margin:0;font-size:15px;line-height:1.5;color:var(--soft)}
+@media(max-width:900px){.dsteps{grid-template-columns:1fr}}
+.pbook i.dv{display:block;font-style:normal;font-size:13px;line-height:1.35;color:var(--ink);border-left:2px solid var(--gold);padding-left:7px;margin-top:8px}
+.dnote{max-width:68ch;margin:18px 0 0;font-size:15px;color:var(--soft);line-height:1.55}.dnote i.dv{font-style:normal;font:600 12px/1 "Source Sans 3",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);border-left:2px solid var(--gold);padding-left:7px;margin-right:6px}
+.pbooks{align-items:stretch}
 .toc .rubric span{color:var(--soft);font-weight:400;margin-left:6px}
 .toc ol{list-style:none;padding:0;margin:8px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));column-gap:32px}
 .toc li{border-top:1px solid var(--line)}
@@ -477,19 +485,19 @@ const psalter=()=>`<section class="band"><div class="wrap">
   <p class="lede">The 150 psalms are not a random collection. They were arranged with care into five books, and together the books tell one story: what became of God’s promise to David.</p>
   <div class="pmap">
    <div class="parc a1" style="flex-grow:41"><p class="ptag">Kingship established</p><p class="pdesc">David’s prayers in trouble; God upholds his king.</p>
-    <div class="pbooks"><a class="pbook" href="#book-one" style="flex-grow:41"><b>Book I</b><span>Psalms 1–41</span><em>Opens with the gateway, Psalms 1–2</em></a></div></div>
+    <div class="pbooks"><a class="pbook" href="#book-one" style="flex-grow:41"><b>Book I</b><span>Psalms 1–41</span><em>Opens with the gateway, Psalms 1–2</em><i class="dv">David, Pss 3–41: a king God sets up</i></a></div></div>
    <div class="parc a2" style="flex-grow:48"><p class="ptag">Kingship broken</p><p class="pdesc">Laments over Jerusalem’s fall; Psalm 89 asks where God’s promise to David has gone.</p>
-    <div class="pbooks"><div class="pbook" style="flex-grow:31"><b>Book II</b><span>Psalms 42–72</span></div><div class="pbook" style="flex-grow:17"><b>Book III</b><span>Psalms 73–89</span></div></div></div>
+    <div class="pbooks"><div class="pbook" style="flex-grow:31"><b>Book II</b><span>Psalms 42–72</span><i class="dv">David, Pss 51–71: a king brought low. “The prayers of David are ended” (72:20)</i></div><div class="pbook" style="flex-grow:17"><b>Book III</b><span>Psalms 73–89</span><i class="dv">David falls almost silent; Psalm 89 asks where God’s promise went</i></div></div></div>
    <div class="parc a3" style="flex-grow:61"><p class="ptag">Kingship restored</p><p class="pdesc">The LORD reigns; an ideal King, afflicted yet victorious, and a Zion built by God.</p>
-    <div class="pbooks"><div class="pbook" style="flex-grow:17"><b>Book IV</b><span>Psalms 90–106</span></div><div class="pbook" style="flex-grow:44"><b>Book V</b><span>Psalms 107–150</span><em>Closes with the final Hallelujah, Psalms 146–150</em></div></div></div>
+    <div class="pbooks"><div class="pbook" style="flex-grow:17"><b>Book IV</b><span>Psalms 90–106</span><i class="dv">David, Pss 101–103: a humble king who stays faithful</i></div><div class="pbook" style="flex-grow:44"><b>Book V</b><span>Psalms 107–150</span><em>Closes with the final Hallelujah, Psalms 146–150</em><i class="dv">David, Pss 108–110: a king who is also a priest</i><i class="dv">David, Pss 138–145: he hands the crown back to “my God and King”</i></div></div></div>
   </div>
+  <p class="dnote"><i class="dv">David</i> Peter Ho finds David’s own story running inside the books, in five clusters of psalms headed “of David.” It follows the same path: he rises, falls, goes quiet, and returns as a new kind of king.</p>
   <p style="max-width:62ch;margin-top:28px;font-size:18px;line-height:1.65">So when a congregation sings the psalms in order, it is not only borrowing David’s words. It is following the story of God’s King, which the New Testament sees fulfilled in Jesus, the Son of David.</p>
   <p style="margin-top:22px"><a class="btn" href="#book-one">See how Book I is arranged</a></p>
-  <h2 style="margin-top:56px">Going deeper</h2>
-  <div class="b1">
-   <details class="gd"><summary>Three sections, each with a center</summary><div class="gdb"><p>Peter Ho argues that the Psalter has a deliberate overall design: three parallel sections (Book I, Books II–III, Books IV–V), each arranged around a center. Read together, the centers tell the story above: David’s kingship and the Zion temple established, their fall, and their restoration in an ideal King and a Zion built by God himself. In Ho’s words, the book unfurls the Davidic covenant of 2 Samuel 7.</p></div></details>
-   <details class="gd"><summary>David’s story in five steps</summary><div class="gdb"><p>Ho finds the same arc in the five collections of psalms headed “of David”: David’s kingship established (Pss 3–41), broken (Pss 51–71), then a new, afflicted yet faithful Davidic figure (Pss 101–103), a priest-king who rules from Zion (Pss 108–110), and finally a praying David who stands for all God’s people (Pss 138–145) before he hands the kingship over to the LORD.</p></div></details>
-   <details class="gd"><summary>Psalms that talk to each other</summary><div class="gdb"><p>Neighboring psalms share words and images on purpose. James Hamilton traces how Psalm 3 picks up Psalm 2’s “holy hill,” how Psalms 3 and 4 both lie down to sleep trusting God, and how the thread runs on to Psalm 8’s son of man. Hamilton argues that David understood himself as a pattern of the greater King to come. Seth Postell shows how Psalms 1 and 2 together introduce that King, who keeps God’s law and rules from Zion.</p></div></details>
+  <h2 style="margin-top:56px">Two things to notice as you sing</h2>
+  <div class="how" style="margin-top:18px">
+   <div><h3>Each part has a heart</h3><p>Like a good sermon, each section of the Psalter puts its most important point in the middle. Read those middle psalms in order and you hear the story above: God gives David a kingdom, it falls, and God promises a better King.</p></div>
+   <div><h3>Neighbors talk to each other</h3><p>Psalms placed side by side share words on purpose. Psalm 3 picks up the “holy hill” of Psalm 2. Psalms 3 and 4 both speak of lying down to sleep, trusting God. Psalm 8 sings of the “son of man.” Read together, they point past David to the greater King to come.</p></div>
   </div>
   <p class="src">Sources: Peter C. W. Ho, “The Macrostructural Design and Logic of the Psalter”; James M. Hamilton Jr., “David’s Biblical Theology and Typology in the Psalms”; Seth D. Postell, “Does the Book of Psalms Present a Divine Messiah?”, in David M. Howard Jr. and Andrew J. Schmutzer, eds., <i>Reading the Psalms Theologically</i> (Lexham). Summarized in our own words.</p>
 </div></section>`;

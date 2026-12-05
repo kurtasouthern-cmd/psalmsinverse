@@ -66,6 +66,8 @@ h3{font-size:24px}
 .phead{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end;border-bottom:1px solid var(--line);padding-bottom:24px}
 .mini{width:160px;height:160px;aspect-ratio:1;object-fit:cover;align-self:center;display:block;border-radius:3px;box-shadow:0 10px 26px rgba(0,0,0,.18),0 0 0 1px rgba(0,0,0,.06)}
 .btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 16px;border-radius:6px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:600;margin-top:18px}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink);margin-left:8px}
+.newest{margin:22px 0 0;color:var(--soft);font-size:16px}.newest a{color:var(--red);font-weight:600;text-decoration:none}.newest a:hover{text-decoration:underline}
 .btn.off{background:var(--panel);color:var(--soft)}
 .idea{font:italic 400 clamp(21px,2.4vw,26px)/1.35 "EB Garamond",serif;max-width:46ch;margin:28px 0 8px}
 .strophe{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(20px,4vw,52px);padding:32px 0;border-bottom:1px solid var(--line)}
@@ -315,17 +317,13 @@ const home=()=>`
   <div>
     <h1>Psalms in Verse</h1>
     <p class="lede">Each psalm is set as a hymn, one stanza for every verse, as close to the Hebrew as a singable meter allows. Here you will find the words, the shape of each psalm, and short teaching.</p>
-    <a class="btn" href="#psalm-1">Begin with Psalm 1</a>
+    <a class="btn" href="#psalm-1">Begin with Psalm 1</a> <a class="btn ghost" href="#book-one">See all ${PS.length} psalms</a>
+    ${(()=>{const p=PS[PS.length-1];return `<p class="newest">Newest: <a href="#psalm-${p.n}">Psalm ${p.n}, ${esc(p.title)}</a></p>`})()}
+    ${REF.map(r=>`<p class="newest" style="margin-top:4px">Reflection: <a href="#reflection-${r.slug}">${esc(r.title)}</a></p>`).join('')}
   </div>
   <div class="fan" aria-label="Psalms 1 and 2, the gateway to the Psalter">
     ${PS.filter(p=>p.n<=2).map(p=>`<a class="cover" href="#psalm-${p.n}"><img src="videos/cover-psalm-${p.n}.jpg" alt="Psalm ${p.n}: ${esc(p.title)}" width="600" height="600"></a>`).join('')}
   </div>
-</div></section>
-<section class="band" style="background:var(--panel)"><div class="wrap">
-  <h2>Start here</h2>
-  <div class="cards">${PS.filter(p=>p.n<=3).map(p=>`<article class="card"><p class="rubric">Psalm ${p.n}</p><h3>${esc(p.title)}</h3><p>${esc(p.idea)}</p><a class="more" href="#psalm-${p.n}">Read and sing Psalm ${p.n}</a></article>`).join('')}</div>
-  <p style="margin-top:28px"><a class="btn" href="#book-one">See all ${PS.length} psalms so far →</a></p>
-  ${REF.map(r=>`<p style="margin-top:24px">Reflection: <a href="#reflection-${r.slug}">${esc(r.title)}</a>. ${esc(r.sub)}</p>`).join('')}
 </div></section>
 <section class="band"><div class="wrap how">
   <div><h2>Why sing the Psalms?</h2><p>The Psalms were Israel’s hymnbook and the prayer book of Jesus. They give words for every season: praise, lament, trust, confession and longing. Singing them puts Scripture in the mouth, which is exactly what Psalm 1 calls meditation.</p></div>

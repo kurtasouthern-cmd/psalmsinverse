@@ -102,6 +102,7 @@ a.pbook{border:1.5px solid var(--red)}a.pbook b{color:var(--red)}a.pbook:hover{b
 @media(max-width:600px){.gs{flex-direction:column;align-items:flex-start}}
 .hot{font-size:14px;line-height:1.5;color:var(--ink);border-left:2px solid var(--gold);padding-left:9px;margin:0 0 8px!important}.hot b{color:var(--gold)}
 .gho{font-size:13.5px;color:var(--gold);font-style:italic}
+.tryit{margin:0 0 14px;padding-left:20px;font-size:16.5px;line-height:1.7}
 .toc .rubric span{color:var(--soft);font-weight:400;margin-left:6px}
 .toc ol{list-style:none;padding:0;margin:8px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));column-gap:32px}
 .toc li{border-top:1px solid var(--line)}
@@ -418,16 +419,24 @@ const psalm=p=>{
 
 const how=()=>`<section class="band"><div class="wrap">
   <p class="rubric">A short guide</p><h1>How to read a psalm</h1>
-  <p class="lede">Psalms are poems meant to be prayed and sung. A few things about how they are built will help you hear them.</p>
+  <p class="lede">Psalms are poems, meant to be prayed and sung. You don’t need any background to start. A few things about how they work will help you hear them.</p>
   <div class="how" style="margin-top:36px">
-    <div><h3>Lines that rhyme in thought</h3><p>Hebrew poetry rhymes ideas, not sounds. The second line of a verse repeats, sharpens or answers the first: “How many are my foes! How they have multiplied!” Read the pairs together.</p></div>
-    <div><h3>Strophes</h3><p>Psalms move in sections, like paragraphs of a poem. These pages follow the divisions of Samuel Terrien, who traced each psalm’s strophes closely. Notice where the speaker, the mood or the addressee changes.</p></div>
-    <div><h3>Kinds of psalm</h3><p>Some are laments (a cry from trouble), some hymns of praise, some royal psalms about the king, some wisdom psalms about the two ways. Psalm 1 is wisdom, Psalm 2 royal, Psalm 3 a lament full of trust.</p></div>
-    <div><h3>Selah</h3><p>No one knows exactly what it means. Most likely it marked a pause or musical interlude. In these hymns, a Selah becomes an instrumental rest: a moment to let the words sink in.</p></div>
-    <div><h3>The LORD</h3><p>When English Bibles print LORD in capitals, the Hebrew is God’s personal name, YHWH, given to Moses at the burning bush. The hymns keep that capital.</p></div>
-    <div><h3>Common Meter</h3><p>The hymns are written in Common Meter, the meter of “Amazing Grace”: four lines of 8, 6, 8 and 6 syllables. Any congregation can sing it, and many familiar tunes fit.</p>
-      <div class="meter">How blest the man who does not walk<span>8</span><br>As the ungodly guide,<span>6</span><br>Nor stand upon the sinners’ road,<span>8</span><br>Nor sit where scoffers bide!<span>6</span></div></div>
+    <div><h3>1. Lines that echo</h3><p>Hebrew poetry rhymes ideas, not sounds. The second half of a line repeats, sharpens or answers the first: “The heavens declare the glory of God, and the sky above proclaims his handiwork” (Psalm 19:1). Read the pairs together and let the second deepen the first.</p></div>
+    <div><h3>2. Word pictures</h3><p>The psalms speak in images: “The LORD is my rock and my fortress” (18:2), “under his wings you will find refuge” (91:4). God is not a stone or a bird. Ask what the picture shows: strength, safety, care.</p></div>
+    <div><h3>3. Different kinds of song</h3><p>Some psalms praise God for who he is. Some are cries for help from trouble, the most common kind. Others give thanks, express trust, celebrate the king, or teach wisdom. Knowing which kind you are reading tells you how to pray it. Psalm 1 teaches wisdom, Psalm 2 is about the king, Psalm 3 is a cry for help full of trust.</p></div>
+    <div><h3>4. The headings</h3><p>Many psalms (about 116 of them) open with a short title, such as “A Psalm of David, when he fled from Absalom his son” (Psalm 3). These ancient notes can name who it is by or for, the occasion, or how it was to be sung. They help you picture the moment the prayer came from.</p></div>
+    <div><h3>5. Honest prayers</h3><p>The psalms don’t hide hard feelings. They ask “How long, O LORD? Will you forget me forever?” (13:1), and some even ask God to punish the wicked. These are prayers that hand anger and justice over to God instead of taking revenge (compare Romans 12:19). God welcomes that honesty, and it gives us words for our own worst days.</p></div>
+    <div><h3>6. Sections, like stanzas</h3><p>Each psalm moves in sections, called strophes, like the stanzas of a hymn. These pages follow the divisions of Samuel Terrien, who traced them closely. Notice where the speaker, the mood or the person spoken to changes: that is often where the psalm turns.</p></div>
+    <div><h3>7. Reading toward Jesus</h3><p>The New Testament hears many psalms fulfilled in Jesus. God’s words “You are my Son” (2:7) echo at his baptism (Mark 1:11), and he prayed Psalm 22 from the cross: “My God, my God, why have you forsaken me?” (Matthew 27:46). Read a psalm on its own first, then ask how it points to him. <a class="tlink" href="#the-psalter">See the big story →</a></p></div>
+    <div><h3>8. Selah</h3><p>This word appears 71 times in the Psalms, and no one knows exactly what it means. Most likely it marked a pause or a musical interlude. In these hymns, a Selah becomes an instrumental rest: a moment to let the words sink in.</p></div>
+    <div><h3>9. The LORD</h3><p>When English Bibles print LORD in capitals, the Hebrew is God’s personal name, YHWH, which he revealed to Moses at the burning bush (Exodus 3:14–15). The hymns keep that capital.</p></div>
   </div>
+  <h2 style="margin-top:56px">How the hymns are written</h2>
+  <div class="how" style="margin-top:12px">
+    <div><p>Every hymn here is in Common Meter, the rhythm of “Amazing Grace”: four lines of 8, 6, 8 and 6 syllables. Any congregation can sing it, and many familiar tunes fit. Each verse of the psalm becomes one stanza, kept as close to the Hebrew as a singable rhythm allows.</p></div>
+    <div class="meter">How blest the man who does not walk<span>8</span><br>As the ungodly guide,<span>6</span><br>Nor stand upon the sinners’ road,<span>8</span><br>Nor sit where scoffers bide!<span>6</span></div>
+  </div>
+  <div class="story" style="margin-top:48px;display:block"><p class="rubric" style="margin:0">Try it</p><p class="st" style="margin:6px 0 10px">Start with Psalm 1.</p><ol class="tryit"><li>Read it slowly. Find the two ways: the one who loves God’s word, and the wicked.</li><li>Notice the pictures: a tree by streams of water, chaff blown by the wind.</li><li>Ask what it is inviting you to: where are you planted?</li><li>Then press play and sing it.</li></ol><a class="btn" href="#psalm-1">Open Psalm 1</a></div>
 </div></section>`;
 
 const ARC=[['Psalms 1–2','The gateway','The blessed man and the anointed King: the themes of Torah, kingship and Zion.'],['Book I · Psalms 3–41','Kingship established','David’s prayers in trouble; God upholds his king.'],['Books II–III · Psalms 42–89','Kingship broken','Laments over Jerusalem’s fall; Psalm 89 asks where God’s promise to David has gone.'],['Books IV–V · Psalms 90–150','Kingship restored','The LORD reigns; an ideal, afflicted yet victorious King and a Zion built by God.'],['Psalms 146–150','The final Hallelujah','The book ends in praise.']];

@@ -214,6 +214,7 @@ details.fold.sm>summary::after{font-size:18px;margin-left:6px}
 .cap,.src,.addr{font-size:15px;color:light-dark(#4a4a4a,#b5b4b1)}
 .bsung{display:block;margin-top:10px;font:600 14px "Source Sans 3",sans-serif;color:var(--red)}.bsung i{font-style:normal;font-size:10px;margin:0 3px 0 6px;vertical-align:1px}.bsung i:first-child{margin-left:0}
 .dnote b{color:var(--ink)}
+.hsimple{max-width:62ch}.hsimple h2{margin:0 0 10px}.hsimple p{font-size:18px;line-height:1.6}.hlinks{display:flex;flex-wrap:wrap;gap:8px 24px}.hsimple .btn{margin:6px 0 0}
 </style>
 </head>
 <body>
@@ -272,7 +273,7 @@ const home=()=>`
 <section class="band"><div class="wrap hero">
   <div>
     <h1>Sing the Psalms, verse by verse</h1>
-    <p class="lede">Each psalm is set as a hymn, one stanza for every verse, as close to the Hebrew as a singable meter allows. Here you will find the words, the shape of each psalm, and short teaching.</p>
+    <p class="lede">Every psalm set as a hymn you can sing, one stanza for each verse, with short teaching to help you pray it.</p>
     <div class="btns"><a class="btn" href="#psalm-1">Begin with Psalm 1</a><a class="btn ghost" href="#hymns">All hymns</a></div>
     ${(()=>{const p=PS[PS.length-1];if(PS.length<2)return '';return `<p class="newest">Newest: <a href="#psalm-${p.n}">Psalm ${p.n}, ${esc(p.title)}</a></p>`})()}
     ${REF.map(r=>`<p class="newest" style="margin-top:4px">Reflection: <a href="#reflection-${r.slug}">${esc(r.title)}</a></p>`).join('')}
@@ -280,15 +281,12 @@ const home=()=>`
   ${(()=>{const p=PS[0];return `<div class="hplay"><div class="player"><video controls preload="metadata" playsinline poster="videos/psalm-${p.n}.jpg" title="Psalm ${p.n} lyric video"><source src="videos/psalm-${p.n}.mp4" type="video/mp4">Your browser cannot play this video.</video></div><p class="cap">Start here: <a href="#psalm-${p.n}">Psalm ${p.n}, ${esc(p.title)}</a>. Press play and sing along.</p></div>`})()}
 </div></section>
 <section class="band"><div class="wrap">
-  <figure class="kq"><blockquote>“Psalms in Verse is my way of turning careful study of each psalm into a faithful paraphrase the church can sing and meditate on.”</blockquote><figcaption>Kurt Southern · <a href="#about">About the project</a></figcaption></figure>
-</div></section>
-<section class="band"><div class="wrap how">
-  <div><h2>Why sing the Psalms?</h2><p>The Psalms were Israel’s hymnbook and the prayer book of Jesus. They give words for every season: praise, lament, trust, confession and longing. Singing them lets God’s words fill your mouth and mind, which is what Psalm 1 calls meditation.</p></div>
-  <div><h2>How to use this site</h2><p>Read the big idea, sing the hymn with the teaching beside it, then pray. Every psalm has a lyric video so a group can sing along.</p><p><a class="tlink" href="#how-to-read">How to read a psalm →</a></p></div>
-</div></section>
-<section class="band"><div class="wrap">
-  <p style="margin:0 0 8px"><a class="tlink" href="#the-psalter">How the Psalms tell one story →</a></p>
-  <div class="follow"><h2>Follow along</h2><p>Subscribe on YouTube to hear each new psalm as it’s released.</p><div class="btns"><a class="btn" href="${YT}" target="_blank" rel="noopener">Subscribe on YouTube</a></div></div>
+  <div class="hsimple">
+   <h2>Why sing the Psalms?</h2>
+   <p>They were Israel’s hymnbook and the prayer book of Jesus, with words for every season: praise, sorrow, trust and hope. Singing them lets God’s words settle into your heart.</p>
+   <p class="hlinks"><a class="tlink" href="#the-psalter">How the Psalms tell one story →</a><a class="tlink" href="#how-to-read">How to read a psalm →</a></p>
+   <p><a class="btn ghost" href="${YT}" target="_blank" rel="noopener">Subscribe on YouTube for each new psalm</a></p>
+  </div>
 </div></section>`;
 
 const psalm=p=>{

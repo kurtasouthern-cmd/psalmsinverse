@@ -216,6 +216,7 @@ details.fold.sm>summary::after{font-size:18px;margin-left:6px}
 .dnote b{color:var(--ink)}
 .hsimple{max-width:62ch}.hsimple h2{margin:0 0 10px}.hsimple p{font-size:18px;line-height:1.6}.hlinks{display:flex;flex-wrap:wrap;gap:8px 24px}.hsimple .btn{margin:6px 0 0}
 .dnote{font-size:17px!important;line-height:1.6!important;color:var(--ink)!important;max-width:62ch}
+.sm2{margin-top:14px;max-width:66ch}.sm2 p{margin:0 0 10px;font-size:17px;line-height:1.6}.sm2 b{color:var(--red,#a3191f);font-weight:600}.b1sum{margin-top:44px;max-width:62ch}.b1sum p{font-size:18px;line-height:1.65}
 </style>
 </head>
 <body>
@@ -347,16 +348,16 @@ const ARC=[['Psalms 1–2','The gateway','The blessed man and the anointed King:
 const G=[
  {name:'Group 1',homotif:'Lament: the reign of human kings',range:'Psalms 3–14',title:'God, the King and Judge',motif:'Songs of trouble: human rulers under strain',
   ps:[[3,0,'Day · enemies'],[4,0,'Night · distress'],[5,0,'Day · enemies'],[6,0,'Night · distress'],[7,0,'Day · enemies'],[8,1,'Praise · God is King'],[9,1,'Thanks'],[10,0,'Day · the people'],[11,0,'Night · one voice'],[12,0,'Day · the people'],[13,0,'Night · one voice'],[14,0,'Day · the people']],
-  note:'Cries for help, morning and night, as enemies close in on God’s king. Psalms 3–7 pray toward God’s house in Jerusalem; in Psalms 10–14 God looks out from it on a broken world. At the center the crying gives way to worship: Psalm 8 praises God as King of all creation, and Psalm 9 thanks him as the Judge who will set things right.'},
+  note:'God’s king is surrounded by trouble, day and night. But at the center God is King of all creation and the Judge who will set things right. Trouble is real; God’s rule is more real.',shape:'Five prayers lean toward God’s house (3–7) and five look out from it (10–14). In between, the crying stops for praise (8–9).'},
  {name:'Group 2',homotif:'God’s word: the reign of the promised King',range:'Psalms 15–24',title:'Praise for God’s world and God’s word',motif:'God’s word: the promised King',
   ps:[[15,0,'Who may come near?'],[16,1,'Trust'],[17,2,'Cry for help'],[18,3,'The king'],[19,4,'God’s word'],[20,3,'The king'],[21,3,'Thanks'],[22,2,'Cry for help'],[23,1,'Trust'],[24,0,'Who may come near?']],
-  note:'Shaped like a mirror. It opens and closes by asking who may come near to God (15, 24). Songs of trust, cries for help and songs about the king match up on both sides, and Psalm 19, God’s perfect word, stands alone in the middle. The King God promised is the one who lives by God’s word.'},
+  note:'Who may come near to God? The king God promised: the one who trusts him, cries to him and lives by his word.',shape:'A mirror. Each song on the left matches one on the right, step by step down to Psalm 19, God’s perfect word, alone at the bottom.'},
  {name:'Group 3',homotif:'The LORD reigns from Zion',range:'Psalms 25–34',title:'Songs of God’s throne and house',motif:'God’s house and throne: God is King',
   ps:[[25,0,'A-to-Z poem · the poor'],[26,1,'Cry for help · the wicked'],[27,1,'Cry for help · the wicked'],[28,1,'Cry for help · the wicked'],[29,2,'God is King'],[30,2,'Thanks'],[31,1,'Thanks · the wicked'],[32,1,'Thanks · the wicked'],[33,1,'Thanks · the wicked'],[34,0,'A-to-Z poem · the poor']],bands:[[1,4,'Facing God’s house'],[5,2,'God is King',1],[7,4,'Going out from his house']],
-  note:'Two A-to-Z poems about God’s care for the poor frame the group (25, 34); each verse begins with the next letter of the Hebrew alphabet. Prayers on the way into God’s house and songs of thanks on the way out both face the wicked. At the center, the LORD sits enthroned as King over the flood (29), and his rescued servant gives thanks (30).'},
+  note:'At the center the LORD sits enthroned over the flood (29), and his rescued servant gives thanks (30). The wicked are real, but God is on his throne.',shape:'Two A-to-Z poems about God’s care for the poor make the outer walls (25, 34). Prayers going into God’s house sit on one side, thanks coming out on the other.'},
  {name:'Group 4',homotif:'Lament: the LORD’s suffering servant',range:'Psalms 35–41',title:'A prayer to be remembered',motif:'Songs of trouble: the suffering servant',
   ps:[[35,0,'Plea for mercy'],[36,1,'Praise'],[37,2,'Wisdom'],[38,3,'Plea for mercy'],[39,2,'Wisdom'],[40,1,'Thanks'],[41,0,'Plea for mercy']],
-  note:'Pleas for mercy open the group, close it, and stand at its center (Psalm 38), with wisdom songs and praise around them. The king suffers, confesses his sin and waits for God. Book I ends in trust, not triumph, pointing to the servant who suffers before he reigns.'}];
+  note:'The king is sick, guilty and alone, and he waits for God. Book I ends in trust, not triumph, pointing to the servant who suffers before he reigns.',shape:'Pleas for mercy stand at the start, the end and the center (Psalm 38), with wisdom and praise in between.'}];
 const REF=[];
 const HAVE=[];
 const G1=[
@@ -365,40 +366,33 @@ const G1=[
  [5,'C','Choir leader: flutes','Day','Enemies outside'],
  [6,'B′','Choir leader: eight-stringed lyre','Night','Trouble inside'],
  [7,'A′','Of David: concerning Cush','Day','Enemies outside'],
- [8,'','','Night','Praise'],
- [9,'','','Day','Thanks'],
+ [8,'','','Night','Praise: God is King'],
+ [9,'','','Day','Thanks: God is Judge'],
  [10,'','','Day','The people cry out'],
  [11,'','','Night','One voice cries out'],
  [12,'','','Day','The people cry out'],
  [13,'','','Night','One voice cries out'],
  [14,'','','Day','The people cry out']];
 const groupOne=g=>`<article class="grp">
-  <p class="swipe">On a phone, swipe sideways (or turn your phone) to see all of Psalms 3–14.</p><p class="g1note">Psalms 8 and 9 sit one step lower: the center of the group, where the crying turns to praise.</p><div class="scroll"><div class="g1">
+  <p class="swipe">On a phone, swipe sideways (or turn your phone) to see all of Psalms 3–14.</p><div class="scroll"><div class="g1">
     <div class="lab" style="grid-row:1">Psalm</div>${G1.map(p=>HAVE.includes(p[0])?`<a class="ps num" href="#psalm-${p[0]}"><b>${p[0]}</b></a>`:`<span class="ps num${p[0]===8||p[0]===9?' mid':''}"><b>${p[0]}</b></span>`).join('')}
-    <div class="lab" style="grid-row:2">Heading</div><div class="cell span5 sup" style="grid-column:2 / span 5;grid-row:2">${G1.slice(0,5).map(p=>`<span><i>${p[1]}</i>${esc(p[2])}</span>`).join('')}</div><div class="cell span5 dim" style="grid-column:9 / span 5;grid-row:2">Headings here are not part of this pattern</div>
-    <div class="lab" style="grid-row:3">Time</div>${G1.map(p=>{const c=p[0]-1,mid=p[0]===8||p[0]===9;return `<div class="cell t ${p[3]==='Night'?'n':'d'}" style="grid-column:${c};grid-row:${mid?4:3}">${p[3]}</div>`}).join('')}
-    <div class="lab" style="grid-row:4">Kind</div>${G1.map(p=>{const c=p[0]-1,mid=p[0]===8||p[0]===9;return `<div class="cell k${mid?' red':''}" style="grid-column:${c};grid-row:${mid?5:4}">${esc(p[4])}</div>`}).join('')}
-    <div class="lab" style="grid-row:5">Shape</div><div class="cell band" style="grid-column:2 / span 5;grid-row:5">Pleas for help</div><div class="cell band" style="grid-column:9 / span 5;grid-row:5">Pleas for help</div>
-    <div class="lab" style="grid-row:6">Facing</div><div class="cell band" style="grid-column:2 / span 5;grid-row:6">Toward God’s house</div><div class="cell band red" style="grid-column:7 / span 2;grid-row:6">God is King and Judge</div><div class="cell band" style="grid-column:9 / span 5;grid-row:6">Out from God’s house</div>
+    <div class="lab" style="grid-row:2">Time</div>${G1.map(p=>{const c=p[0]-1,mid=p[0]===8||p[0]===9;return `<div class="cell t ${p[3]==='Night'?'n':'d'}" style="grid-column:${c};grid-row:2">${p[3]}</div>`}).join('')}
+    <div class="lab" style="grid-row:3">Kind</div>${G1.map(p=>{const c=p[0]-1,mid=p[0]===8||p[0]===9;return `<div class="cell k${mid?' red':''}" style="grid-column:${c};grid-row:3">${esc(p[4])}</div>`}).join('')}
+    <div class="lab" style="grid-row:5">Facing</div><div class="cell band" style="grid-column:2 / span 5;grid-row:5">Toward God’s house</div><div class="cell band red" style="grid-column:7 / span 2;grid-row:5">God is King and Judge</div><div class="cell band" style="grid-column:9 / span 5;grid-row:5">Out from God’s house</div>
   </div></div>
-  <p class="motif">${esc(g.motif)} <span class="gho">Ho: ${esc(g.homotif)}</span></p>
-  <div class="how" style="gap:14px 32px;margin-top:6px">
-    <p>Morning and night take turns: Psalm 3 wakes in the morning (3:5), Psalm 4 lies down at night (4:8), Psalm 5 prays at daybreak (5:3), and Psalm 6 weeps through the night (6:6). God’s king prays around the clock.</p>
-    <p>In Psalms 3–7, trouble from enemies outside and trouble within take turns, and every prayer faces God’s house. In Psalms 10–14, the whole people and one lonely voice take turns crying out, while God looks down from his house on a broken world.</p>
-    <p>Even the headings form a mirror: only Psalms 3 and 7 tell a story from David’s life, and Psalms 4–6 were set for the temple musicians in between.</p>
-    <p>In the middle, the pleading stops. Psalm 8 praises God as King of all creation, and Psalm 9 thanks him as the Judge who will set things right. Trouble is real, but God’s rule stands at the center.</p>
-  </div></article>`;
+  <div class="sm2"><p><b>The shape.</b> ${esc(g.shape)} Morning and night prayers take turns all the way through: Psalm 3 wakes (3:5), Psalm 4 lies down (4:8).</p><p><b>The message.</b> ${esc(g.note)}</p></div></article>`;
 
-const GN={'Group 1':'Human rulers under strain','Group 2':'The promised King','Group 3':'God is King','Group 4':'The suffering servant'};
+const CT={"Group 1": "At the center: God is King and Judge", "Group 2": "At the center: God’s word", "Group 3": "At the center: God on his throne", "Group 4": "At the center: a plea for mercy"};
+const GN={'Group 1':'The king in trouble','Group 2':'The promised King','Group 3':'God is King','Group 4':'The suffering servant'};
 const grpBody=g=>{if(g.name==='Group 1')return groupOne(g);const D=Math.max(...g.ps.map(p=>p[1]));return `<article class="grp">
         <div class="vee" style="grid-template-columns:repeat(${g.ps.length},minmax(0,1fr));grid-template-rows:repeat(${D+1},auto)">
     ${g.ps.map((p,i)=>{const c=p[1]===D&&D>0;const tag=HAVE.includes(p[0])?'a':'span';return `<${tag} class="ps${c?' mid':''}" ${tag==='a'?`href="#psalm-${p[0]}"`:''} style="grid-column:${i+1};grid-row:${p[1]+1}" title="Psalm ${p[0]}: ${esc(p[2])}"><b>${p[0]}</b><small>${esc(p[2])}</small></${tag}>`}).join('')}
     </div>${g.bands?`<div class="vbands" style="grid-template-columns:repeat(${g.ps.length},minmax(0,1fr))">${g.bands.map(b=>`<div class="cell band${b[3]?' red':''}" style="grid-column:${b[0]} / span ${b[1]}">${esc(b[2])}</div>`).join('')}</div>`:''}
-    <p class="motif">${esc(g.motif)} <span class="gho">Ho: ${esc(g.homotif)}</span></p><p>${esc(g.note)}</p></article>`};
+    <div class="sm2"><p><b>The shape.</b> ${esc(g.shape)}</p><p><b>The message.</b> ${esc(g.note)}</p></div></article>`};
 const fl=(a,b)=>{const L=PS.filter(p=>p.n>=a&&p.n<=b);return L.length?`<ol class="flist">${L.map(p=>`<li><a href="#psalm-${p.n}"><span class="pl">▶</span><span><b>Psalm ${p.n}</b> ${esc(p.title)}</span><em>Sing →</em></a></li>`).join('')}</ol>`:`<p class="soon">Not yet sung</p>`};
 const fg=(r,h,c,a,b,ho)=>`<div class="fg"><p class="rubric">${r}</p><h3>${h}</h3>${ho?`<p class="hot">${ho}</p>`:''}<p class="fc">${c}</p>${fl(a,b)}</div>`;
 const bookOne=()=>`
-  <div class="b1"><details class="gd"><summary><span class="gs"><span class="rubric">Psalms 1–2</span><span class="gt">The doorway</span></span></summary><article class="grp"><div class="vee" style="grid-template-columns:repeat(2,minmax(0,140px));gap:6px 8px">${[[1,'God’s word'],[2,'The king']].map(([n,l],i)=>`<span class="ps" style="grid-column:${i+1}"><b>${n}</b><small>${l}</small></span>`).join('')}</div><p class="motif">The doorway into the whole book</p><p>Before the four groups, Ho sets Psalms 1 and 2 as the doorway. Psalm 1 is about God’s word; Psalm 2 is about God’s king. Those two themes come back at the heart of the groups: God’s word at the center of Group 2 (Psalm 19), with songs about the king around it (18, 20, 21).</p></article></details>${G.map(g=>`<details class="gd"><summary><span class="gs"><span class="rubric">${g.name} · ${g.range}</span><span class="gt">${esc(GN[g.name])}</span><span class="gho">${esc(g.title)}</span></span></summary>${grpBody(g)}</details>`).join('')}</div>
+  <div class="b1"><details class="gd"><summary><span class="gs"><span class="rubric">Psalms 1–2</span><span class="gt">The doorway</span><span class="gho">God’s word and God’s king</span></span></summary><article class="grp"><div class="vee" style="grid-template-columns:repeat(2,minmax(0,140px));gap:6px 8px">${[[1,'God’s word'],[2,'The king']].map(([n,l],i)=>`<span class="ps" style="grid-column:${i+1}"><b>${n}</b><small>${l}</small></span>`).join('')}</div><div class="sm2"><p><b>The shape.</b> Two psalms stand at the door before the groups begin.</p><p><b>The message.</b> Psalm 1 is about God’s word, Psalm 2 about God’s king. Keep both in mind: they meet again at the heart of the book, where Psalm 19, God’s word, sits surrounded by songs about the king.</p></div></article></details>${G.map(g=>`<details class="gd"><summary><span class="gs"><span class="rubric">${g.name} · ${g.range}</span><span class="gt">${esc(GN[g.name])}</span><span class="gho">${esc(CT[g.name])}</span></span></summary>${grpBody(g)}</details>`).join('')}</div>
   `;
 
 const psalter=()=>`<section class="band"><div class="wrap">
@@ -448,8 +442,9 @@ const about=()=>`<section class="band"><div class="wrap">
 </div></section>`;
 const bookPage=()=>`<section class="band"><div class="wrap">
   <p class="rubric">Psalms 1–41</p><h1>Book I</h1>
-  <p class="lede">Book I is mostly David’s prayers while enemies hunt him, but it is arranged with great care. After a two-psalm doorway, its songs fall into four groups, each built around a center, shown in red. Tap a group to see its shape.</p>
+  <p class="lede">Book I is mostly David’s prayers while enemies hunt him. But the songs are not in random order. After a doorway, they fall into four groups, and each group has a center, marked in red. The center tells you what the group is about. Tap one to see it.</p>
   ${bookOne()}
+  <div class="b1sum"><h2>Put the centers together</h2><p>Read only the four centers and you hear the whole message of Book I: <b>God is King and Judge</b>, <b>his word is perfect</b>, <b>he sits on his throne</b>, so <b>a suffering king can ask for mercy</b> and wait for him.</p><p>That is how Book I teaches us to pray: honest about trouble, with our eyes on God’s throne.</p></div>
   <p class="src">Source: Peter C. W. Ho, “The Macrostructural Design and Logic of the Psalter,” Figure 2.3, his adaptation of Gianni Barbiero’s structure of Book I, in David M. Howard Jr. and Andrew J. Schmutzer, eds., <i>Reading the Psalms Theologically</i> (Lexham). Summarized in our own words; each psalm’s type is Ho’s, put in plain words.</p>
 </div></section>`;
 const app=()=>`<section class="band"><div class="wrap">

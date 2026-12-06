@@ -171,7 +171,7 @@ a.ps{border-color:var(--ink)}a.ps:hover{background:var(--ink);color:var(--bg)}a.
 .cell.sup span{background:var(--bg);border:1px solid var(--line);border-radius:5px;padding:6px 4px;display:flex;flex-direction:column;gap:2px;align-items:center}
 .cell.sup i{color:var(--red);font:italic 600 16px "EB Garamond",serif}
 .cell.dim{color:var(--soft);font-style:italic;background:none}
-.cell.t.n{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.cell.t.n{background:light-dark(#e4e1dc,#3a3836);color:var(--ink);border-color:light-dark(#d6d2cc,#4a4744)}
 .cell.red{border-color:var(--red);color:var(--red);font-weight:600}
 .cell.band{font-weight:600;background:none;border-style:dashed}
 .cell.band.red{border-style:solid}
@@ -217,6 +217,8 @@ details.fold.sm>summary::after{font-size:18px;margin-left:6px}
 .hsimple{max-width:62ch}.hsimple h2{margin:0 0 10px}.hsimple p{font-size:18px;line-height:1.6}.hlinks{display:flex;flex-wrap:wrap;gap:8px 24px}.hsimple .btn{margin:6px 0 0}
 .dnote{font-size:17px!important;line-height:1.6!important;color:var(--ink)!important;max-width:62ch}
 .sm2{margin-top:14px;max-width:66ch}.sm2 p{margin:0 0 10px;font-size:17px;line-height:1.6}.sm2 b{color:var(--red,#a3191f);font-weight:600}.b1sum{margin-top:44px;max-width:62ch}.b1sum p{font-size:18px;line-height:1.65}
+.back{margin:0 0 14px;font-size:15px}.back a{color:var(--soft);text-decoration:none}.g1list{display:none}.g1row{display:flex;gap:14px;align-items:baseline;padding:12px 14px;border:1px solid var(--line,#ddd);border-radius:8px;background:var(--bg);margin-bottom:8px;font-size:16px;line-height:1.45}.g1row.mid{border-color:var(--red);color:var(--red)}.g1r{font:700 18px/1 "Crimson Text",Georgia,serif;min-width:52px;color:var(--ink)}.g1row.mid .g1r{color:var(--red)}@media(max-width:760px){.g1list{display:block}.g1wide{display:none}}
+.vlist{display:none;list-style:none;padding:0;margin:12px 0 0;font-size:15.5px;line-height:1.4}.vlist li{display:flex;gap:12px;padding:6px 0;border-bottom:1px solid light-dark(#e6e2dc,#3a3836)}.vlist li b{font:700 17px/1.2 "Crimson Text",Georgia,serif;min-width:28px}.vlist li.mid{color:var(--red)}@media(max-width:700px){.vlist{display:block}}
 </style>
 </head>
 <body>
@@ -353,7 +355,7 @@ const G=[
   ps:[[15,0,'Who may come near?'],[16,1,'Trust'],[17,2,'Cry for help'],[18,3,'The king'],[19,4,'God’s word'],[20,3,'The king'],[21,3,'Thanks'],[22,2,'Cry for help'],[23,1,'Trust'],[24,0,'Who may come near?']],
   note:'Who may come near to God? The king God promised: the one who trusts him, cries to him and lives by his word.',shape:'A mirror. Each song on the left matches one on the right, step by step down to Psalm 19, God’s perfect word, alone at the bottom.'},
  {name:'Group 3',homotif:'The LORD reigns from Zion',range:'Psalms 25–34',title:'Songs of God’s throne and house',motif:'God’s house and throne: God is King',
-  ps:[[25,0,'A-to-Z poem · the poor'],[26,1,'Cry for help · the wicked'],[27,1,'Cry for help · the wicked'],[28,1,'Cry for help · the wicked'],[29,2,'God is King'],[30,2,'Thanks'],[31,1,'Thanks · the wicked'],[32,1,'Thanks · the wicked'],[33,1,'Thanks · the wicked'],[34,0,'A-to-Z poem · the poor']],bands:[[1,4,'Facing God’s house'],[5,2,'God is King',1],[7,4,'Going out from his house']],
+  ps:[[25,0,'A-to-Z poem · the poor'],[26,1,'Cry for help'],[27,1,'Cry for help'],[28,1,'Cry for help'],[29,2,'God is King'],[30,2,'Thanks'],[31,1,'Thanks'],[32,1,'Thanks'],[33,1,'Thanks'],[34,0,'A-to-Z poem · the poor']],bands:[[1,4,'Facing God’s house'],[5,2,'God is King',1],[7,4,'Going out from his house']],
   note:'At the center the LORD sits enthroned over the flood (29), and his rescued servant gives thanks (30). The wicked are real, but God is on his throne.',shape:'Two A-to-Z poems about God’s care for the poor make the outer walls (25, 34). Prayers going into God’s house sit on one side, thanks coming out on the other.'},
  {name:'Group 4',homotif:'Lament: the LORD’s suffering servant',range:'Psalms 35–41',title:'A prayer to be remembered',motif:'Songs of trouble: the suffering servant',
   ps:[[35,0,'Plea for mercy'],[36,1,'Praise'],[37,2,'Wisdom'],[38,3,'Plea for mercy'],[39,2,'Wisdom'],[40,1,'Thanks'],[41,0,'Plea for mercy']],
@@ -374,25 +376,25 @@ const G1=[
  [13,'','','Night','One voice cries out'],
  [14,'','','Day','The people cry out']];
 const groupOne=g=>`<article class="grp">
-  <p class="swipe">On a phone, swipe sideways (or turn your phone) to see all of Psalms 3–14.</p><div class="scroll"><div class="g1">
+  <div class="g1list"><div class="g1row"><span class="g1r">3–7</span><span>Prayers that look toward God’s house: enemies outside and trouble inside, by day and by night</span></div><div class="g1row mid"><span class="g1r">8–9</span><span>The center: praise to God the King (8) and thanks to God the Judge (9)</span></div><div class="g1row"><span class="g1r">10–14</span><span>Prayers as God looks out from his house: the people and one lonely voice take turns crying out</span></div></div><div class="scroll g1wide"><div class="g1">
     <div class="lab" style="grid-row:1">Psalm</div>${G1.map(p=>HAVE.includes(p[0])?`<a class="ps num" href="#psalm-${p[0]}"><b>${p[0]}</b></a>`:`<span class="ps num${p[0]===8||p[0]===9?' mid':''}"><b>${p[0]}</b></span>`).join('')}
     <div class="lab" style="grid-row:2">Time</div>${G1.map(p=>{const c=p[0]-1,mid=p[0]===8||p[0]===9;return `<div class="cell t ${p[3]==='Night'?'n':'d'}" style="grid-column:${c};grid-row:2">${p[3]}</div>`}).join('')}
-    <div class="lab" style="grid-row:3">Kind</div>${G1.map(p=>{const c=p[0]-1,mid=p[0]===8||p[0]===9;return `<div class="cell k${mid?' red':''}" style="grid-column:${c};grid-row:3">${esc(p[4])}</div>`}).join('')}
-    <div class="lab" style="grid-row:5">Facing</div><div class="cell band" style="grid-column:2 / span 5;grid-row:5">Toward God’s house</div><div class="cell band red" style="grid-column:7 / span 2;grid-row:5">God is King and Judge</div><div class="cell band" style="grid-column:9 / span 5;grid-row:5">Out from God’s house</div>
+    <div class="lab" style="grid-row:3">Prayer</div>${G1.map(p=>{const c=p[0]-1,mid=p[0]===8||p[0]===9;return `<div class="cell k${mid?' red':''}" style="grid-column:${c};grid-row:3">${esc(p[4])}</div>`}).join('')}
+    <div class="lab" style="grid-row:5">Where it looks</div><div class="cell band" style="grid-column:2 / span 5;grid-row:5">Toward God’s house</div><div class="cell band red" style="grid-column:7 / span 2;grid-row:5">God is King and Judge</div><div class="cell band" style="grid-column:9 / span 5;grid-row:5">Out from God’s house</div>
   </div></div>
-  <div class="sm2"><p><b>The shape.</b> ${esc(g.shape)} Morning and night prayers take turns all the way through: Psalm 3 wakes (3:5), Psalm 4 lies down (4:8).</p><p><b>The message.</b> ${esc(g.note)}</p></div></article>`;
+  <div class="sm2"><p><b>The shape.</b> ${esc(g.shape)}</p><p><b>The message.</b> ${esc(g.note)}</p></div></article>`;
 
 const CT={"Group 1": "At the center: God is King and Judge", "Group 2": "At the center: God’s word", "Group 3": "At the center: God on his throne", "Group 4": "At the center: a plea for mercy"};
-const GN={'Group 1':'The king in trouble','Group 2':'The promised King','Group 3':'God is King','Group 4':'The suffering servant'};
+const GN={'Group 1':'The king in trouble','Group 2':'The promised King','Group 3':'Into God’s house and out again','Group 4':'The suffering servant'};
 const grpBody=g=>{if(g.name==='Group 1')return groupOne(g);const D=Math.max(...g.ps.map(p=>p[1]));return `<article class="grp">
         <div class="vee" style="grid-template-columns:repeat(${g.ps.length},minmax(0,1fr));grid-template-rows:repeat(${D+1},auto)">
     ${g.ps.map((p,i)=>{const c=p[1]===D&&D>0;const tag=HAVE.includes(p[0])?'a':'span';return `<${tag} class="ps${c?' mid':''}" ${tag==='a'?`href="#psalm-${p[0]}"`:''} style="grid-column:${i+1};grid-row:${p[1]+1}" title="Psalm ${p[0]}: ${esc(p[2])}"><b>${p[0]}</b><small>${esc(p[2])}</small></${tag}>`}).join('')}
     </div>${g.bands?`<div class="vbands" style="grid-template-columns:repeat(${g.ps.length},minmax(0,1fr))">${g.bands.map(b=>`<div class="cell band${b[3]?' red':''}" style="grid-column:${b[0]} / span ${b[1]}">${esc(b[2])}</div>`).join('')}</div>`:''}
-    <div class="sm2"><p><b>The shape.</b> ${esc(g.shape)}</p><p><b>The message.</b> ${esc(g.note)}</p></div></article>`};
+    <ol class="vlist">${g.ps.map(p=>{const c=p[1]===D&&D>0;return `<li${c?' class="mid"':''}><b>${p[0]}</b>${esc(p[2])}</li>`}).join('')}</ol><div class="sm2"><p><b>The shape.</b> ${esc(g.shape)}</p><p><b>The message.</b> ${esc(g.note)}</p></div></article>`};
 const fl=(a,b)=>{const L=PS.filter(p=>p.n>=a&&p.n<=b);return L.length?`<ol class="flist">${L.map(p=>`<li><a href="#psalm-${p.n}"><span class="pl">▶</span><span><b>Psalm ${p.n}</b> ${esc(p.title)}</span><em>Sing →</em></a></li>`).join('')}</ol>`:`<p class="soon">Not yet sung</p>`};
 const fg=(r,h,c,a,b,ho)=>`<div class="fg"><p class="rubric">${r}</p><h3>${h}</h3>${ho?`<p class="hot">${ho}</p>`:''}<p class="fc">${c}</p>${fl(a,b)}</div>`;
 const bookOne=()=>`
-  <div class="b1"><details class="gd"><summary><span class="gs"><span class="rubric">Psalms 1–2</span><span class="gt">The doorway</span><span class="gho">God’s word and God’s king</span></span></summary><article class="grp"><div class="vee" style="grid-template-columns:repeat(2,minmax(0,140px));gap:6px 8px">${[[1,'God’s word'],[2,'The king']].map(([n,l],i)=>`<span class="ps" style="grid-column:${i+1}"><b>${n}</b><small>${l}</small></span>`).join('')}</div><div class="sm2"><p><b>The shape.</b> Two psalms stand at the door before the groups begin.</p><p><b>The message.</b> Psalm 1 is about God’s word, Psalm 2 about God’s king. Keep both in mind: they meet again at the heart of the book, where Psalm 19, God’s word, sits surrounded by songs about the king.</p></div></article></details>${G.map(g=>`<details class="gd"><summary><span class="gs"><span class="rubric">${g.name} · ${g.range}</span><span class="gt">${esc(GN[g.name])}</span><span class="gho">${esc(CT[g.name])}</span></span></summary>${grpBody(g)}</details>`).join('')}</div>
+  <div class="b1"><details class="gd"><summary><span class="gs"><span class="rubric">Psalms 1–2</span><span class="gt">The doorway</span><span class="gho">God’s word and God’s king</span></span></summary><article class="grp"><div class="vee" style="grid-template-columns:repeat(2,minmax(0,140px));gap:6px 8px">${[[1,'God’s word'],[2,'The king']].map(([n,l],i)=>`<span class="ps" style="grid-column:${i+1}"><b>${n}</b><small>${l}</small></span>`).join('')}</div><ol class="vlist"><li><b>1</b>God’s word</li><li><b>2</b>The king</li></ol><div class="sm2"><p><b>The message.</b> Before the groups begin, two psalms stand at the door: Psalm 1 about God’s word, Psalm 2 about God’s king. Keep both in mind. They meet again at the heart of the book, where Psalm 19, God’s word, sits surrounded by songs about the king.</p></div></article></details>${G.map(g=>`<details class="gd"><summary><span class="gs"><span class="rubric">${g.name} · ${g.range}</span><span class="gt">${esc(GN[g.name])}</span><span class="gho">${esc(CT[g.name])}</span></span></summary>${grpBody(g)}</details>`).join('')}</div>
   `;
 
 const psalter=()=>`<section class="band"><div class="wrap">
@@ -441,11 +443,11 @@ const about=()=>`<section class="band"><div class="wrap">
   <p style="margin-top:28px;color:var(--soft)">Questions, corrections, or news of your church singing these hymns are always welcome at <a href="#contact">contact@psalmsinverse.com</a>.</p>
 </div></section>`;
 const bookPage=()=>`<section class="band"><div class="wrap">
-  <p class="rubric">Psalms 1–41</p><h1>Book I</h1>
+  <p class="back"><a href="#the-psalter">← The whole Psalter</a></p><p class="rubric">Psalms 1–41</p><h1>Book I</h1>
   <p class="lede">Book I is mostly David’s prayers while enemies hunt him. But the songs are not in random order. After a doorway, they fall into four groups, and each group has a center, marked in red. The center tells you what the group is about. Tap one to see it.</p>
   ${bookOne()}
-  <div class="b1sum"><h2>Put the centers together</h2><p>Notice what sits at the four centers: <b>God is King and Judge</b>, <b>his word is perfect</b>, <b>he sits on his throne</b>, and <b>a suffering king asks for mercy</b> and waits for him.</p><p>That is how Book I teaches us to pray: honest about trouble, with our eyes on God’s throne.</p></div>
-  <p class="src">Source: Peter C. W. Ho, “The Macrostructural Design and Logic of the Psalter,” Figure 2.3, his adaptation of Gianni Barbiero’s structure of Book I, in David M. Howard Jr. and Andrew J. Schmutzer, eds., <i>Reading the Psalms Theologically</i> (Lexham). Summarized in our own words; each psalm’s type is Ho’s, put in plain words.</p>
+  <div class="b1sum"><h2>Put the centers together</h2><p>Notice what sits at the four centers: <b>God is King and Judge</b>, <b>his word is perfect</b>, <b>he sits on his throne</b>, and <b>a suffering king asks for mercy</b> and waits for him.</p><p>That is how Book I teaches us to pray: honest about trouble, with our eyes on God’s throne.</p><p style="margin-top:22px"><a class="btn" href="#the-psalter">← Back to the whole Psalter</a></p></div>
+  <p class="src">Structure from Peter C. W. Ho, in <i>Reading the Psalms Theologically</i> (Lexham), put in our own words.</p>
 </div></section>`;
 const app=()=>`<section class="band"><div class="wrap">
   <p class="rubric">On your phone</p><h1>Get the app</h1>

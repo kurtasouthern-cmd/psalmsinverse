@@ -226,7 +226,7 @@ details.fold.sm>summary::after{font-size:18px;margin-left:6px}
   <a class="brand" href="#home">Psalms in Verse</a>
   <button class="menu" type="button" aria-expanded="false" aria-controls="mainnav" onclick="const o=this.getAttribute('aria-expanded')!=='true';this.setAttribute('aria-expanded',o);document.getElementById('mainnav').classList.toggle('open',o)">☰ Menu</button>
   <nav id="mainnav" aria-label="Pages">
-    <a href="#hymns">Hymns</a><a href="#chords">Chords</a><a href="#the-psalter">The Psalter</a><a href="#about">About</a><a href="#contact">Contact</a>
+    <a href="#hymns">Hymns</a><a href="#chords">Chords</a><a href="#the-psalter">The Psalter</a><a href="#how-to-read">How to Read</a><a href="#about">About</a><a href="#contact">Contact</a>
   </nav>
 </div></header>
 
@@ -394,7 +394,7 @@ const grpBody=g=>{if(g.name==='Group 1')return groupOne(g);const D=Math.max(...g
 const fl=(a,b)=>{const L=PS.filter(p=>p.n>=a&&p.n<=b);return L.length?`<ol class="flist">${L.map(p=>`<li><a href="#psalm-${p.n}"><span class="pl">▶</span><span><b>Psalm ${p.n}</b> ${esc(p.title)}</span><em>Sing →</em></a></li>`).join('')}</ol>`:`<p class="soon">Not yet sung</p>`};
 const fg=(r,h,c,a,b,ho)=>`<div class="fg"><p class="rubric">${r}</p><h3>${h}</h3>${ho?`<p class="hot">${ho}</p>`:''}<p class="fc">${c}</p>${fl(a,b)}</div>`;
 const bookOne=()=>`
-  <div class="b1"><details class="gd"><summary><span class="gs"><span class="rubric">Psalms 1–2</span><span class="gt">The doorway</span><span class="gho">God’s word and God’s king</span></span></summary><article class="grp"><div class="vee" style="grid-template-columns:repeat(2,minmax(0,140px));gap:6px 8px">${[[1,'God’s word'],[2,'The king']].map(([n,l],i)=>`<span class="ps" style="grid-column:${i+1}"><b>${n}</b><small>${l}</small></span>`).join('')}</div><ol class="vlist"><li><b>1</b>God’s word</li><li><b>2</b>The king</li></ol><div class="sm2"><p><b>The message.</b> Before the groups begin, two psalms stand at the door: Psalm 1 about God’s word, Psalm 2 about God’s king. Keep both in mind. They meet again at the heart of the book, where Psalm 19, God’s word, sits surrounded by songs about the king.</p></div></article></details>${G.map(g=>`<details class="gd"><summary><span class="gs"><span class="rubric">${g.name} · ${g.range}</span><span class="gt">${esc(GN[g.name])}</span><span class="gho">${esc(CT[g.name])}</span></span></summary>${grpBody(g)}</details>`).join('')}</div>
+  <div class="b1"><details class="gd"><summary><span class="gs"><span class="rubric">Psalms 1–2</span><span class="gt">The doorway</span><span class="gho">God’s word and God’s king</span></span></summary><article class="grp"><div class="vee" style="grid-template-columns:repeat(2,minmax(0,140px));gap:6px 8px">${[[1,'The blessed man and God’s word'],[2,'God’s king on Zion']].map(([n,l],i)=>`<span class="ps" style="grid-column:${i+1}"><b>${n}</b><small>${l}</small></span>`).join('')}</div><ol class="vlist"><li><b>1</b>The blessed man and God’s word</li><li><b>2</b>God’s king on Zion</li></ol><div class="sm2"><p><b>The shape.</b> Two psalms built alike. Each traces two ways of life and where they lead, and each begins or ends with “blessed” (1:1; 2:12).</p><p><b>The message.</b> Psalm 1 shows the blessed one who delights in God’s word, planted like a tree by water. Psalm 2 shows God’s king set on Zion while the nations rage. The same Hebrew word links them: the righteous murmur God’s word (1:2), the nations murmur plots against him (2:1). These psalms were set at the front when Israel had no king, as a reminder that God’s promise to his king still stands. Keep both in mind: God’s word and God’s king meet again at the heart of the book, where Psalm 19 sits among songs about the king.</p></div></article></details>${G.map(g=>`<details class="gd"><summary><span class="gs"><span class="rubric">${g.name} · ${g.range}</span><span class="gt">${esc(GN[g.name])}</span><span class="gho">${esc(CT[g.name])}</span></span></summary>${grpBody(g)}</details>`).join('')}</div>
   `;
 
 const psalter=()=>`<section class="band"><div class="wrap">
@@ -483,7 +483,7 @@ const render=()=>{
   const h=(location.hash||'#home').slice(1);
   const key=routes[h]?h:'home';
   view.innerHTML=routes[key]();{const m=document.querySelector('.menu');if(m){m.setAttribute('aria-expanded','false');document.getElementById('mainnav').classList.remove('open')}}
-  document.querySelectorAll('header nav a').forEach(a=>{if(a.getAttribute('href')==='#'+(key.startsWith('psalm-')?'hymns':['book-one','how-to-read'].includes(key)?'the-psalter':key))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  document.querySelectorAll('header nav a').forEach(a=>{if(a.getAttribute('href')==='#'+(key.startsWith('psalm-')?'hymns':key==='book-one'?'the-psalter':key))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   window.scrollTo(0,0);
 };
 window.addEventListener('hashchange',render);

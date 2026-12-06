@@ -96,7 +96,7 @@ a.pbook{border:1.5px solid var(--red)}a.pbook b{color:var(--red)}a.pbook:hover{b
 .kq{margin:0;max-width:760px;border-left:3px solid var(--gold);padding:4px 0 4px 24px}.kq blockquote{margin:0;font-family:"EB Garamond",serif;font-style:italic;font-size:clamp(22px,2.6vw,28px);line-height:1.4}.kq figcaption{margin-top:12px;font-size:15px;color:var(--soft)}.kq figcaption a{color:var(--red);font-weight:600;text-decoration:none}
 .story .sd{font-size:16.5px;line-height:1.75;color:var(--ink);max-width:62ch;margin-top:4px}
 .story .ref{font-style:normal;font-size:13.5px;color:var(--red);white-space:nowrap}
-.pbook .bd{margin:8px 0 0;font-size:14.5px;line-height:1.5;color:var(--ink)}
+.pbook .bd{margin:8px 0 0;font-size:15.5px;line-height:1.5;color:var(--ink)}
 .vbands{display:grid;gap:4px;margin-top:10px}
 .gd summary{flex-wrap:nowrap!important;align-items:center!important;gap:12px!important}.gs{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;flex:1}.gs .rubric{margin:0}
 @media(max-width:600px){.gs{flex-direction:column;align-items:flex-start}}
@@ -212,6 +212,8 @@ details.fold.sm{border:0;margin:0 0 8px}
 details.fold.sm>summary{font:600 15px/1.3 "Source Sans 3",sans-serif;color:var(--red);padding:6px 0;min-height:36px;justify-content:flex-start}
 details.fold.sm>summary::after{font-size:18px;margin-left:6px}
 .cap,.src,.addr{font-size:15px;color:light-dark(#4a4a4a,#b5b4b1)}
+.bsung{display:block;margin-top:10px;font:600 14px "Source Sans 3",sans-serif;color:var(--red)}.bsung i{font-style:normal;font-size:10px;margin:0 3px 0 6px;vertical-align:1px}.bsung i:first-child{margin-left:0}
+.dnote b{color:var(--ink)}
 </style>
 </head>
 <body>
@@ -285,7 +287,7 @@ const home=()=>`
   <div><h2>How to use this site</h2><p>Read the big idea, sing the hymn with the teaching beside it, then pray. Every psalm has a lyric video so a group can sing along.</p><p><a class="tlink" href="#how-to-read">How to read a psalm →</a></p></div>
 </div></section>
 <section class="band"><div class="wrap">
-  <a class="story" href="#the-psalter"><span class="rubric">The big picture</span><span class="st">The Psalms are songs from the middle of a story.</span><span class="sd">The Bible tells how God made a good world <i class="ref">(Genesis 1–2)</i>, how people turned from him and it went wrong <i class="ref">(Genesis 3)</i>, and how God set out to put it right. He chose a people, Israel, to bring blessing to all nations <i class="ref">(Genesis 12:1–3)</i>, and he promised their king, David, that a king from his family would one day rule forever <i class="ref">(2 Samuel 7:12–16)</i>. Israel’s kings failed and the kingdom fell <i class="ref">(2 Kings 25)</i>. The Psalms are the songs God’s people sang along the way, in praise, in trouble, and in hope of that coming King. Christians believe the promise was kept in Jesus, “the son of David” <i class="ref">(Matthew 1:1; Luke 1:32–33)</i>.</span><span class="go">See the whole story →</span></a>
+  <p style="margin:0 0 8px"><a class="tlink" href="#the-psalter">How the Psalms tell one story →</a></p>
   <div class="follow"><h2>Follow along</h2><p>Subscribe on YouTube to hear each new psalm as it’s released.</p><div class="btns"><a class="btn" href="${YT}" target="_blank" rel="noopener">Subscribe on YouTube</a></div></div>
 </div></section>`;
 
@@ -417,19 +419,22 @@ const bookOne=()=>`<div class="frame">
 
 const psalter=()=>`<section class="band"><div class="wrap">
   <p class="rubric">The big picture</p><h1>The Psalms as one story</h1>
-  <p class="lede">The Book of Psalms (sometimes called the Psalter) is not a random collection of 150 songs. It was arranged with care into five smaller books, and together they tell one story. Long ago God promised King David that a king from his family would reign forever (2 Samuel 7). The Psalms follow what happened next.</p>
+  <p class="lede">The Psalms are songs from the middle of a story. God made a good world, people turned from him, and God set out to put it right. He chose Israel to bring blessing to all nations, and he promised their king, David, that a king from his family would rule forever. Israel’s kings failed and the kingdom fell. The Psalms are the songs God’s people sang along the way, gathered into five books that follow that promise to David.</p>
+  <p class="cap" style="margin-top:-6px">Genesis 1–3; 12:1–3; 2 Samuel 7:12–16; 2 Kings 25</p>
+  <p class="idea" style="margin:26px 0 30px">The big idea: the king rises, the kingdom falls, and God’s true King is still coming, so the book ends in praise.</p>
   <div class="pmap">
    <div class="parc a1" style="flex-grow:1"><p class="ptag">The king rises</p>
-    <div class="pbooks"><a class="pbook" href="#book-one" style="flex-grow:1"><b>Book I</b><span>Psalms 1–41</span><p class="bd">Mostly David’s prayers while enemies hunt him, and God keeps him safe.</p></a></div></div>
+    <div class="pbooks"><a class="pbook" href="#book-one" style="flex-grow:1"><b>Book I</b><span>Psalms 1–41</span><p class="bd">David prays while enemies hunt him, and God keeps him safe. At its heart is a song of love for God’s word (Psalm 19).</p>${PS.some(p=>p.n<=41)?`<span class="bsung">${PS.filter(p=>p.n<=41).map(p=>`<i>▶</i>${p.n}`).join(' ')}</span>`:''}</a></div></div>
    <div class="parc a2" style="flex-grow:2"><p class="ptag">The kingdom falls</p>
-    <div class="pbooks"><div class="pbook" style="flex-grow:1"><b>Book II</b><span>Psalms 42–72</span><p class="bd">David’s own life winds down: he sins and confesses (Psalm 51), grows old (Psalm 71), and the book closes, “The prayers of David… are ended” (72:20).</p></div><div class="pbook" style="flex-grow:1"><b>Book III</b><span>Psalms 73–89</span><p class="bd">With David gone, the kingdom falls. Psalm 89 asks God where his promise went.</p></div></div></div>
+    <div class="pbooks"><div class="pbook" style="flex-grow:1"><b>Book II</b><span>Psalms 42–72</span><p class="bd">David sins, repents and grows old. The book ends, “The prayers of David are ended.”</p></div><div class="pbook" style="flex-grow:1"><b>Book III</b><span>Psalms 73–89</span><p class="bd">David is gone and the kingdom falls. Psalm 89 asks God where his promise went.</p></div></div></div>
    <div class="parc a3" style="flex-grow:2"><p class="ptag">God’s King is coming</p>
-    <div class="pbooks"><div class="pbook" style="flex-grow:1"><b>Book IV</b><span>Psalms 90–106</span><p class="bd">The songs answer, “God is King!” Then David’s voice returns (Psalms 101–103), now as a picture of the faithful King still to come.</p></div><div class="pbook" style="flex-grow:1"><b>Book V</b><span>Psalms 107–150</span><p class="bd">That coming King is also a priest (Psalm 110). He hands the crown to God (Psalm 145), and the book ends in pure praise.</p></div></div></div>
+    <div class="pbooks"><div class="pbook" style="flex-grow:1"><b>Book IV</b><span>Psalms 90–106</span><p class="bd">The answer: “The LORD reigns!” God is still King, and David’s voice returns as a picture of the King to come.</p></div><div class="pbook" style="flex-grow:1"><b>Book V</b><span>Psalms 107–150</span><p class="bd">The coming King is also a priest (Psalm 110), and the book ends in pure praise.</p></div></div></div>
   </div>
-  <p class="dnote">Why does David come back after his prayers “are ended”? The later psalms “of David” are not more of his life story. They use his voice for the King God promised from David’s family. This thread follows Bible scholar Peter Ho.</p>
+  <p class="dnote">Why does David appear again after his prayers “are ended”? Those later psalms use his voice for the King God promised from his family.</p>
   <p style="max-width:62ch;margin-top:28px;font-size:18px;line-height:1.65">So singing the psalms in order is more than borrowing David’s words. It is following the story of God’s promised King, the story Christians see fulfilled in Jesus, “the son of David” (Matthew 1:1).</p>
   <p style="margin-top:22px"><a class="btn" href="#book-one">Explore Book I, Psalms 1–41</a> <a class="btn ghost" href="#how-to-read">How to read a psalm</a></p>
   <p style="max-width:62ch;margin-top:40px;font-size:18px;line-height:1.65">As each new psalm is sung, it takes its place in its book. ${PS.length>1?`Start at the beginning with <a href="#psalm-1">Psalm 1</a>, or hear the newest, <a href="#psalm-${PS[PS.length-1].n}">Psalm ${PS[PS.length-1].n}: ${esc(PS[PS.length-1].title)}</a>.`:`Start with <a href="#psalm-1">Psalm 1: ${esc(PS[0].title)}</a>.`}</p>
+  <p class="dnote" style="margin-top:28px"><b>Not the final word.</b> Popular guides, such as BibleProject’s, tell this story in much the same way but present it as settled. Scholars still weigh parts of it, especially how Books IV and V answer the grief of Psalm 89, and some doubt the order means as much. This page follows the reading with the strongest case and names its source below.</p>
   <p class="src">Source: Peter C. W. Ho, “The Macrostructural Design and Logic of the Psalter,” in David M. Howard Jr. and Andrew J. Schmutzer, eds., <i>Reading the Psalms Theologically</i> (Lexham). Summarized in our own words. <a href="#approach">Why read the Psalms as one book →</a></p>
 </div></section>`;
 

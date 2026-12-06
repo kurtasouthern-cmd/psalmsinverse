@@ -219,6 +219,7 @@ details.fold.sm>summary::after{font-size:18px;margin-left:6px}
 .sm2{margin-top:14px;max-width:66ch}.sm2 p{margin:0 0 10px;font-size:17px;line-height:1.6}.sm2 b{color:var(--red,#a3191f);font-weight:600}.b1sum{margin-top:44px;max-width:62ch}.b1sum p{font-size:18px;line-height:1.65}
 .back{margin:0 0 14px;font-size:15px}.back a{color:var(--soft);text-decoration:none}.g1list{display:none}.g1row{display:flex;gap:14px;align-items:baseline;padding:12px 14px;border:1px solid var(--line,#ddd);border-radius:8px;background:var(--bg);margin-bottom:8px;font-size:16px;line-height:1.45}.g1row.mid{border-color:var(--red);color:var(--red)}.g1r{font:700 18px/1 "Crimson Text",Georgia,serif;min-width:52px;color:var(--ink)}.g1row.mid .g1r{color:var(--red)}@media(max-width:760px){.g1list{display:block}.g1wide{display:none}}
 .vlist{display:none;list-style:none;padding:0;margin:12px 0 0;font-size:15.5px;line-height:1.4}.vlist li{display:flex;gap:12px;padding:6px 0;border-bottom:1px solid light-dark(#e6e2dc,#3a3836)}.vlist li b{font:700 17px/1.2 "Crimson Text",Georgia,serif;min-width:28px}.vlist li.mid{color:var(--red)}@media(max-width:700px){.vlist{display:block}}
+.g1 .cell.w{font:italic 13px/1.3 "Crimson Text",Georgia,serif;text-align:center;padding:6px 4px}
 </style>
 </head>
 <body>
@@ -350,7 +351,7 @@ const ARC=[['Psalms 1–2','The gateway','The blessed man and the anointed King:
 const G=[
  {name:'Group 1',homotif:'Lament: the reign of human kings',range:'Psalms 3–14',title:'God, the King and Judge',motif:'Songs of trouble: human rulers under strain',
   ps:[[3,0,'Day · enemies'],[4,0,'Night · distress'],[5,0,'Day · enemies'],[6,0,'Night · distress'],[7,0,'Day · enemies'],[8,1,'Praise · God is King'],[9,1,'Thanks'],[10,0,'Day · the people'],[11,0,'Night · one voice'],[12,0,'Day · the people'],[13,0,'Night · one voice'],[14,0,'Day · the people']],
-  note:'God’s king is surrounded by trouble, day and night. But at the center God is King of all creation and the Judge who will set things right.',shape:'Five prayers lean toward God’s house (3–7) and five look out from it (10–14). In between, the crying stops for praise (8–9).'},
+  note:'In the first half, God’s king is surrounded by enemies day and night. In the second half the trouble spreads to his people: the poor and needy are hunted and crushed while the wicked boast (10:2, 9; 12:5; 14:4). At the center, Psalm 8 shows what God meant human rule to be: frail people crowned by God, ruling under his praise. Psalm 9 thanks him as the Judge who hears the afflicted. The group ends with the people longing for rescue to come out of Zion (14:7).',shape:'Five prayers are lifted toward God’s holy hill and temple in Zion (3:4; 5:7). In the last five, the LORD watches from his holy temple (11:4), and the people long for rescue to come out of Zion (14:7). Between them, the crying stops for praise (8–9). Psalms 9 and 10 may once have been one A-to-Z song, so the praise at the center runs straight back into prayer.'},
  {name:'Group 2',homotif:'God’s word: the reign of the promised King',range:'Psalms 15–24',title:'Praise for God’s world and God’s word',motif:'God’s word: the promised King',
   ps:[[15,0,'Who may come near?'],[16,1,'Trust'],[17,2,'Cry for help'],[18,3,'The king'],[19,4,'God’s word'],[20,3,'The king'],[21,3,'Thanks'],[22,2,'Cry for help'],[23,1,'Trust'],[24,0,'Who may come near?']],
   note:'Who may come near to God? The king God promised: the one who trusts him, cries to him and lives by his word.',shape:'A mirror. Each song on the left matches one on the right, step by step down to Psalm 19, God’s perfect word, alone at the bottom.'},
@@ -363,24 +364,24 @@ const G=[
 const REF=[];
 const HAVE=[];
 const G1=[
- [3,'A','Of David: when he fled from Absalom','Day','Enemies outside'],
- [4,'B','Choir leader: stringed instruments','Night','Trouble inside'],
- [5,'C','Choir leader: flutes','Day','Enemies outside'],
- [6,'B′','Choir leader: eight-stringed lyre','Night','Trouble inside'],
- [7,'A′','Of David: concerning Cush','Day','Enemies outside'],
- [8,'','','Night','Praise: God is King'],
- [9,'','','Day','Thanks: God is Judge'],
- [10,'','','Day','The people cry out'],
- [11,'','','Night','One voice cries out'],
- [12,'','','Day','The people cry out'],
- [13,'','','Night','One voice cries out'],
- [14,'','','Day','The people cry out']];
+ [3,'Many rise against me','A','Of David: when he fled from Absalom','Day','Enemies outside'],
+ [4,'In peace I lie down','B','Choir leader: stringed instruments','Night','Trouble inside'],
+ [5,'In the morning, hear me','C','Choir leader: flutes','Day','Enemies outside'],
+ [6,'I flood my bed with tears','B′','Choir leader: eight-stringed lyre','Night','Trouble inside'],
+ [7,'In you I take refuge','A′','Of David: concerning Cush','Day','Enemies outside'],
+ [8,'How majestic is your name','','','Night','Praise: God crowns mortals'],
+ [9,'The LORD judges with justice','','','Day','Thanks: God is Judge'],
+ [10,'Why do you stand far off?','','','Day','The people cry out'],
+ [11,'The LORD is in his temple','','','Night','One voice cries out'],
+ [12,'The faithful are gone','','','Day','The people cry out'],
+ [13,'How long, O LORD?','','','Night','One voice cries out'],
+ [14,'The fool says, “No God”','','','Day','The people cry out']];
 const groupOne=g=>`<article class="grp">
-  <div class="g1list"><div class="g1row"><span class="g1r">3–7</span><span>Prayers that look toward God’s house: enemies outside and trouble inside, by day and by night</span></div><div class="g1row mid"><span class="g1r">8–9</span><span>The center: praise to God the King (8) and thanks to God the Judge (9)</span></div><div class="g1row"><span class="g1r">10–14</span><span>Prayers as God looks out from his house: the people and one lonely voice take turns crying out</span></div></div><div class="scroll g1wide"><div class="g1">
+  <div class="g1list"><div class="g1row"><span class="g1r">3–7</span><span>Prayers lifted toward Zion’s temple: enemies outside and trouble inside, by day and by night</span></div><div class="g1row mid"><span class="g1r">8–9</span><span>The center: praise to the God who crowns frail people (8) and thanks to God the Judge (9)</span></div><div class="g1row"><span class="g1r">10–14</span><span>The LORD looks out from Zion: his people, the poor and needy, cry out with one lonely voice, longing for rescue from Zion</span></div></div><div class="scroll g1wide"><div class="g1">
     <div class="lab" style="grid-row:1">Psalm</div>${G1.map(p=>HAVE.includes(p[0])?`<a class="ps num" href="#psalm-${p[0]}"><b>${p[0]}</b></a>`:`<span class="ps num${p[0]===8||p[0]===9?' mid':''}"><b>${p[0]}</b></span>`).join('')}
-    <div class="lab" style="grid-row:2">Time</div>${G1.map(p=>{const c=p[0]-1,mid=p[0]===8||p[0]===9;return `<div class="cell t ${p[3]==='Night'?'n':'d'}" style="grid-column:${c};grid-row:2">${p[3]}</div>`}).join('')}
-    <div class="lab" style="grid-row:3">Prayer</div>${G1.map(p=>{const c=p[0]-1,mid=p[0]===8||p[0]===9;return `<div class="cell k${mid?' red':''}" style="grid-column:${c};grid-row:3">${esc(p[4])}</div>`}).join('')}
-    <div class="lab" style="grid-row:5">Where it looks</div><div class="cell band" style="grid-column:2 / span 5;grid-row:5">Toward God’s house</div><div class="cell band red" style="grid-column:7 / span 2;grid-row:5">God is King and Judge</div><div class="cell band" style="grid-column:9 / span 5;grid-row:5">Out from God’s house</div>
+    <div class="lab" style="grid-row:2">In its words</div>${G1.map(p=>{const mid=p[0]===8||p[0]===9;return `<div class="cell w${mid?' red':''}" style="grid-column:${p[0]-1};grid-row:2">${esc(p[1])}</div>`}).join('')}<div class="lab" style="grid-row:3">Time</div>${G1.map(p=>{const c=p[0]-1,mid=p[0]===8||p[0]===9;return `<div class="cell t ${p[4]==='Night'?'n':'d'}" style="grid-column:${c};grid-row:3">${p[4]}</div>`}).join('')}
+    <div class="lab" style="grid-row:4">Prayer</div>${G1.map(p=>{const c=p[0]-1,mid=p[0]===8||p[0]===9;return `<div class="cell k${mid?' red':''}" style="grid-column:${c};grid-row:4">${esc(p[5])}</div>`}).join('')}
+    <div class="lab" style="grid-row:5">Facing</div><div class="cell band" style="grid-column:2 / span 5;grid-row:5">Toward Zion’s temple</div><div class="cell band red" style="grid-column:7 / span 2;grid-row:5">God is King and Judge</div><div class="cell band" style="grid-column:9 / span 5;grid-row:5">Out from Zion</div>
   </div></div>
   <div class="sm2"><p><b>The shape.</b> ${esc(g.shape)}</p><p><b>The message.</b> ${esc(g.note)}</p></div></article>`;
 

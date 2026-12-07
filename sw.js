@@ -1,5 +1,5 @@
 // Psalms in Verse: offline support. Pages and images are cached; videos stream online.
-const CACHE = 'piv-v117';
+const CACHE = 'piv-v118';
 const CORE = ['/', '/index.html', '/favicon.svg', '/manifest.webmanifest', '/icon-192.png', '/icon-512.png',
   '/videos/psalm-1.jpg', '/videos/cover-psalm-1.jpg'];
 self.addEventListener('install', e => {

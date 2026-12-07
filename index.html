@@ -223,7 +223,7 @@ details.fold.sm>*:not(summary) p:last-child{margin-bottom:0}
 .vlist{display:none;list-style:none;padding:0;margin:12px 0 0;font-size:15.5px;line-height:1.4}.vlist li{display:flex;gap:12px;padding:6px 0;border-bottom:1px solid light-dark(#e6e2dc,#3a3836)}.vlist li b{font:700 17px/1.2 "Crimson Text",Georgia,serif;min-width:28px}.vlist li.mid{color:var(--red)}@media(max-width:700px){.vlist{display:block}}
 .g1 .cell.w{font:italic 13px/1.3 "Crimson Text",Georgia,serif;text-align:center;padding:6px 4px}
 .ps em.ph{display:block;font:italic 12.5px/1.25 "Crimson Text",Georgia,serif;margin-top:3px;color:inherit}.vlist i.ph{display:block;font:italic 15px/1.3 "Crimson Text",Georgia,serif;color:var(--soft)}@media(max-width:700px){.ps em.ph{display:none}}
-</style>
+.sbs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:28px;margin:10px 0 14px}.sbsh{font:600 13px/1.3 "Source Sans 3",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--red);margin:0 0 8px}.sbsv{font:18px/1.55 "EB Garamond",Georgia,serif;margin:0 0 14px;position:relative}.sbsn{position:absolute;left:-22px;top:1px;font:600 12px "Source Sans 3",sans-serif;color:var(--red)}.sbs>div:last-child{padding-left:22px}</style>
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -431,6 +431,7 @@ const contact=()=>`<section class="band"><div class="wrap">
     <div><h3>Follow along</h3><p>Subscribe on YouTube to hear each new psalm as it’s released.</p><div class="btns"><a class="btn" href="${YT}" target="_blank" rel="noopener">Subscribe on YouTube</a></div></div>
   </div>
 </div></section>`;
+const OLD1650=[["That man hath perfect blessedness", "who walketh not astray", "In counsel of ungodly men,", "nor stands in sinners’ way,"], ["Nor sitteth in the scorner’s chair:", "But placeth his delight", "Upon God’s law, and meditates", "on his law day and night."], ["He shall be like a tree that grows", "near planted by a river,", "Which in his season yields his fruit,", "and his leaf fadeth never:"], ["And all he doth shall prosper well.", "The wicked are not so;", "But like they are unto the chaff,", "which wind drives to and fro."], ["In judgment therefore shall not stand", "such as ungodly are;", "Nor in th’ assembly of the just", "shall wicked men appear."], ["For why? the way of godly men", "unto the Lord is known:", "Whereas the way of wicked men", "shall quite be overthrown."]];
 const about=()=>`<section class="band"><div class="wrap">
   <p class="rubric">About</p><h1>About Psalms in Verse</h1>
   <div class="aboutme">
@@ -442,6 +443,19 @@ const about=()=>`<section class="band"><div class="wrap">
     <div><h3>How the music is made</h3><p>The words are mine, written with AI-assisted drafting. The recordings are produced with an AI music tool, from my lyrics and arrangement directions, so every hymn can be heard and sung along with now, while churches and musicians make their own versions.</p></div>
     <div><h3>How the teaching is made</h3><p>Every psalm is read with Allen P. Ross’s <i>A Commentary on the Psalms</i>, Duane A. Garrett’s <i>Psalms 1–72</i> and Samuel Terrien’s <i>The Psalms</i>, whose divisions of each psalm into sections shape each hymn. The big story of the Psalms follows Peter C. W. Ho’s chapter in <i>Reading the Psalms Theologically</i>, edited by David M. Howard Jr. and Andrew J. Schmutzer. The notes summarize their work in plain words.</p></div>
     <div><h3>What inspired it</h3><p>Three works got me started. James Vasquez’s <a href="https://www.westbowpress.com/en/bookstore/bookdetails/321612-the-psalms-in-verse" target="_blank" rel="noopener"><i>The Psalms – In Verse</i></a> sets all 150 psalms in rhyming, metered verse. Poor Bishop Hooper’s <a href="https://www.everypsalm.com" target="_blank" rel="noopener">EveryPsalm</a> project gave every psalm its own song, one each week for nearly three years. And John Keble’s <a href="https://commons.ptsem.edu/id/vermso00kebl" target="_blank" rel="noopener"><i>The Psalter, or Psalms of David: In English Verse</i></a> (1839) set the Psalms to tunes a congregation already knew.</p></div>
+  </div>
+
+  <div class="sp1650" style="margin-top:52px;max-width:980px">
+    <p class="rubric" style="margin:0">An old way of singing the Psalms</p>
+    <h2 style="margin:6px 0 12px">The Scottish Psalter of 1650</h2>
+    <p style="max-width:66ch">In 1650 the Church of Scotland gave its people <i>The Psalms of David in Metre</i>: all 150 psalms, every one available in Common Meter, the same 8.6.8.6 pattern used here. That meant a congregation could sing any psalm to a handful of tunes it already knew. The words are plain and close to the Bible text, and Scottish churches still sing them today. “The Lord’s my shepherd, I’ll not want” comes from it.</p>
+    <p style="max-width:66ch">Psalms in Verse stands in that tradition, with three differences: one stanza for each verse, so the notes can sit right beside the verse they explain; everyday English in place of “hath” and “walketh”; and short teaching alongside, drawn from today’s commentaries.</p>
+    <h3 style="margin:26px 0 4px">Psalm 1, side by side</h3>
+    <div class="sbs">
+      <div><p class="sbsh">Scottish Psalter, 1650</p>${OLD1650.map(st=>`<p class="sbsv">${st.join('<br>')}</p>`).join('')}</div>
+      <div><p class="sbsh">Psalms in Verse</p>${HYMN[1].map((st,i)=>`<p class="sbsv"><span class="sbsn">${i+1}</span>${st.join('<br>')}</p>`).join('')}</div>
+    </div>
+    <p style="max-width:66ch;color:var(--soft);font-size:15px">The 1650 version runs its stanzas across the verses: its first stanza holds verse 1 and part of verse 2. Here each stanza is one verse, numbered. Same psalm, same meter, sung to the same kind of tune.</p>
   </div>
   <div class="story" style="margin-top:48px;display:block"><p class="rubric" style="margin:0">Calling musicians</p><p class="st" style="margin:6px 0 8px">Record your own version.</p><p style="margin:0 0 14px;max-width:62ch">Are you a worship leader, church band or songwriter? I would love to share your recording here, alongside the original, so congregations can hear different ways to sing each psalm. The words are free to use. Send a link and a line about who you are.</p><a class="btn" href="mailto:contact@psalmsinverse.com?subject=A%20recording%20for%20Psalms%20in%20Verse">Send your recording</a></div>
   <p style="margin-top:28px;color:var(--soft)">Questions, corrections, or news of your church singing these hymns are always welcome at <a href="#contact">contact@psalmsinverse.com</a>.</p>

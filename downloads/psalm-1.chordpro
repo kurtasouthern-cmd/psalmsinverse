@@ -6,7 +6,7 @@
 {artist: Psalms in Verse}
 {comment: Words: Kurt Southern, Psalms in Verse (psalmsinverse.com)}
 
-{comment: Intro: Bb  Bb  Gm  F  Bb}
+{comment: Intro: Bb (short pickup into verse 1)}
 
 {start_of_verse: Verse 1}
 [Bb]How blest the [Eb]man who [Bb]will not walk
@@ -36,8 +36,6 @@
 [Gm]And none of [F]them re[Bb]main.
 {end_of_verse}
 
-{comment: Instrumental: Bb Gm | Eb Bb | Bb Eb | Eb F | Gm Eb | Bb}
-
 {start_of_verse: Verse 5}
 [Bb]So the un[Eb]godly [Bb]shall not stand
 [Bb]Acquitted [Eb]when they're [Gm]tried,
@@ -45,11 +43,13 @@
 [Gm]Of those he [F]justi[Bb]fied.
 {end_of_verse}
 
+{comment: Instrumental: Bb | Gm | Eb | Eb | Bb | F | Dm | Eb | Eb | Bb | Gm F | Bb}
+
 {start_of_verse: Verse 6}
 [Bb]The LORD knows [Eb]well the [Bb]righteous way
-[Bb]And keeps it [Eb]in his [Gm]sight;
+[Bb]And loves it [Eb]as his [Gm]own;
 [Gm]The godless [Eb]way runs [Bb]into sand
-[Gm]And perish[F]es from [Bb]sight.
+[Gm]And perish[F]es, un[Bb]known.
 {end_of_verse}
 
-{comment: Ending: Eb  Bb (let ring)}
+{comment: Ending: Bb (let ring)}

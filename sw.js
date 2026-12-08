@@ -1,5 +1,5 @@
 // Psalms in Verse: offline support. Pages and images are cached; videos stream online.
-const CACHE = 'piv-v143';
+const CACHE = 'piv-v144';
 const CORE = ['/', '/index.html', '/favicon.svg', '/manifest.webmanifest', '/icon-192.png', '/icon-512.png',
   '/videos/psalm-1.jpg', '/videos/cover-psalm-1.jpg'];
 self.addEventListener('install', e => {
@@ -14,9 +14,10 @@ self.addEventListener('fetch', e => {
   if (req.method !== 'GET' || req.headers.has('range') || /\.mp4$/.test(new URL(req.url).pathname)) return;
   const url = new URL(req.url);
   if (req.mode === 'navigate' || url.pathname === '/' || url.pathname.endsWith('.html')) {
-    // newest page when online, saved copy when offline
-    e.respondWith(fetch(req.url, { cache: 'no-cache' }).then(r => { const c = r.clone(); caches.open(CACHE).then(x => x.put('/index.html', c)); return r; })
-      .catch(() => caches.match('/index.html')));
+    // newest page when online, saved copy when offline (each page cached under its own path)
+    const key = url.pathname.endsWith('/') ? url.pathname : url.pathname;
+    e.respondWith(fetch(req.url, { cache: 'no-cache' }).then(r => { if (r.ok) { const c = r.clone(); caches.open(CACHE).then(x => x.put(key, c)); } return r; })
+      .catch(() => caches.match(key).then(h => h || caches.match('/index.html'))));
     return;
   }
   // images, fonts, icons: saved copy first, refreshed in the background

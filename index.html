@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<base href="/">
+<link rel="canonical" href="https://psalmsinverse.com/">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Psalms in Verse</title>
 <meta name="description" content="The Psalms set as congregational hymns, verse by verse, with teaching on each psalm drawn from Allen Ross, Duane Garrett, Samuel Terrien and Reading the Psalms Theologically.">
@@ -227,17 +229,17 @@ details.fold.sm>*:not(summary) p:last-child{margin-bottom:0}
 </head>
 <body>
 <header class="top"><div class="wrap">
-  <a class="brand" href="#home">Psalms in Verse</a>
+  <a class="brand" href="/">Psalms in Verse</a>
   <button class="menu" type="button" aria-expanded="false" aria-controls="mainnav" onclick="const o=this.getAttribute('aria-expanded')!=='true';this.setAttribute('aria-expanded',o);document.getElementById('mainnav').classList.toggle('open',o)">☰ Menu</button>
   <nav id="mainnav" aria-label="Pages">
-    <a href="#hymns">Hymns</a><a href="#chords">Chords</a><a href="#the-psalter">The Psalter</a><a href="#how-to-read">How to Read</a><a href="#about">About</a><a href="#contact">Contact</a>
+    <a href="/hymns/">Hymns</a><a href="/chords/">Chords</a><a href="/the-psalter/">The Psalter</a><a href="/how-to-read/">How to Read</a><a href="/about/">About</a><a href="/contact/">Contact</a>
   </nav>
 </div></header>
 
 <main id="view"></main>
 
 <footer class="band"><div class="wrap">
-  <a href="#contact">contact@psalmsinverse.com</a> · <a href="https://www.youtube.com/playlist?list=PLQ3eivt0JZkM">YouTube</a> · <a href="#app">App</a> · <a href="#how-to-read">How to read a psalm</a>
+  <a href="/contact/">contact@psalmsinverse.com</a> · <a href="https://www.youtube.com/playlist?list=PLQ3eivt0JZkM">YouTube</a> · <a href="/app/">App</a> · <a href="/how-to-read/">How to read a psalm</a>
 </div></footer>
 
 <script>
@@ -286,11 +288,11 @@ const home=()=>`
   <div>
     <h1>Sing the Psalms, verse by verse</h1>
     <p class="lede">Every psalm set as a hymn you can sing, one stanza for each verse, with short teaching to help you pray it.</p>
-    <div class="btns"><a class="btn" href="#psalm-1">Begin with Psalm 1</a><a class="btn ghost" href="#hymns">All hymns</a></div>
-    ${(()=>{const p=PS[PS.length-1];if(PS.length<2)return '';return `<p class="newest">Newest: <a href="#psalm-${p.n}">Psalm ${p.n}, ${esc(p.title)}</a></p>`})()}
+    <div class="btns"><a class="btn" href="/psalm-1/">Begin with Psalm 1</a><a class="btn ghost" href="/hymns/">All hymns</a></div>
+    ${(()=>{const p=PS[PS.length-1];if(PS.length<2)return '';return `<p class="newest">Newest: <a href="/psalm-${p.n}/">Psalm ${p.n}, ${esc(p.title)}</a></p>`})()}
     ${REF.map(r=>`<p class="newest" style="margin-top:4px">Reflection: <a href="#reflection-${r.slug}">${esc(r.title)}</a></p>`).join('')}
   </div>
-  ${(()=>{const p=PS[0];return `<div class="hplay"><div class="player"><video controls preload="metadata" playsinline poster="videos/psalm-${p.n}.jpg" title="Psalm ${p.n} lyric video"><source src="videos/psalm-${p.n}.mp4" type="video/mp4">Your browser cannot play this video.</video></div><p class="cap">Start here: <a href="#psalm-${p.n}">Psalm ${p.n}, ${esc(p.title)}</a>. Press play and sing along.</p></div>`})()}
+  ${(()=>{const p=PS[0];return `<div class="hplay"><div class="player"><video controls preload="metadata" playsinline poster="videos/psalm-${p.n}.jpg" title="Psalm ${p.n} lyric video"><source src="videos/psalm-${p.n}.mp4" type="video/mp4">Your browser cannot play this video.</video></div><p class="cap">Start here: <a href="/psalm-${p.n}/">Psalm ${p.n}, ${esc(p.title)}</a>. Press play and sing along.</p></div>`})()}
 </div></section>
 <section class="band"><div class="wrap">
   <div class="hsimple">
@@ -317,7 +319,7 @@ const psalm=p=>{
   <div class="hymn1">${p.strophes.map(st).join('')}</div>
   <div class="folds">
   ${p.room?`<details class="fold"><summary>Room for another reading</summary><div class="notes room">${p.room.map(r=>`<h3>${esc(r[0])}</h3><p>${esc(r[1])}</p>`).join('')}</div></details>`:''}
-  <details class="fold"><summary>Where it sits in the Psalter</summary><div class="notes">${p.book.map(x=>`<p>${esc(x)}</p>`).join('')}<p><a href="#the-psalter">How the whole book of Psalms fits together →</a></p></div></details>
+  <details class="fold"><summary>Where it sits in the Psalter</summary><div class="notes">${p.book.map(x=>`<p>${esc(x)}</p>`).join('')}<p><a href="/the-psalter/">How the whole book of Psalms fits together →</a></p></div></details>
   <details class="fold"><summary>Words worth knowing</summary><div class="words">${p.words.map(w=>`<div class="word"><b>${esc(w[0])}</b><i>Hebrew: ${esc(w[1])}</i><p>${esc(w[2])}</p></div>`).join('')}</div></details>
   ${p.dl?`<details class="fold"><summary>For worship leaders: chords</summary><div class="talk" style="margin-top:8px"><p>${p.dl.key}. ${p.dl.note||'Every stanza uses the same chords.'}</p><div class="btns"><a class="btn" href="downloads/psalm-${p.n}-chord-chart.pdf" download>Chord chart (PDF)</a>${p.dl.lead?`<a class="btn ghost" href="downloads/psalm-${p.n}-lead-sheet.pdf" download>Lead sheet (PDF)</a>`:''}<a class="btn ghost" href="downloads/psalm-${p.n}.chordpro" download>ChordPro file</a></div><p class="addr">Spot a wrong chord or note? Email <a href="mailto:contact@psalmsinverse.com?subject=${encodeURIComponent('Psalm '+p.n+' chart')}">contact@psalmsinverse.com</a>.</p></div></details>`:''}
   </div>
@@ -325,8 +327,8 @@ const psalm=p=>{
   ${REF.filter(r=>r.links.includes(p.n)).map(r=>`<p style="margin-top:28px"><b>Read more:</b> <a href="#reflection-${r.slug}">${esc(r.title)}</a>, a reflection on grace in Psalms ${r.psalms[0]}–${r.psalms[r.psalms.length-1]}.</p>`).join('')}
   <p class="src">Strophe divisions follow Samuel Terrien. The teaching draws on Allen P. Ross, <i>A Commentary on the Psalms</i>; Terrien, <i>The Psalms</i>; ${p.more?`${p.more}; `:''}and David M. Howard Jr. and Andrew J. Schmutzer, eds., <i>Reading the Psalms Theologically</i> (chapters by Peter C. W. Ho, James M. Hamilton Jr. and Seth D. Postell). Their insights are retold here in plain words; any mistakes are mine.</p>
   <nav style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:12px">
-    ${p.n>1?`<a href="#psalm-${p.n-1}">← Psalm ${p.n-1}</a>`:'<span></span>'}
-    ${p.n<PS.length?`<a href="#psalm-${p.n+1}">Psalm ${p.n+1} →</a>`:'<span></span>'}
+    ${p.n>1?`<a href="/psalm-${p.n-1}/">← Psalm ${p.n-1}</a>`:'<span></span>'}
+    ${p.n<PS.length?`<a href="/psalm-${p.n+1}/">Psalm ${p.n+1} →</a>`:'<span></span>'}
   </nav>
 </div></section>`;
 };
@@ -337,11 +339,11 @@ const how=()=>`<section class="band"><div class="wrap">
   <div class="how" style="margin-top:36px">
     <div><h3>1. Lines that echo</h3><p>Hebrew poetry rhymes ideas, not sounds. The second half of a line repeats, sharpens or answers the first: “The heavens declare the glory of God, and the sky above proclaims his handiwork” (Psalm 19:1). Read the pairs together and let the second deepen the first.</p></div>
     <div><h3>2. Word pictures</h3><p>The psalms speak in images: “The LORD is my rock and my fortress” (18:2), “under his wings you will find refuge” (91:4). God is not a stone or a bird. Ask what the picture shows: strength, safety, care.</p></div>
-    <div><h3>3. Different kinds of song</h3><p>Some psalms praise God for who he is. Some are cries for help from trouble, the most common kind. Others give thanks, express trust, celebrate the king, or teach wisdom. Knowing which kind you are reading tells you how to pray it. <a href="#psalm-1">Psalm 1</a> teaches wisdom, Psalm 2 is about the king, Psalm 3 is a cry for help full of trust.</p></div>
+    <div><h3>3. Different kinds of song</h3><p>Some psalms praise God for who he is. Some are cries for help from trouble, the most common kind. Others give thanks, express trust, celebrate the king, or teach wisdom. Knowing which kind you are reading tells you how to pray it. <a href="/psalm-1/">Psalm 1</a> teaches wisdom, Psalm 2 is about the king, Psalm 3 is a cry for help full of trust.</p></div>
     <div><h3>4. The headings</h3><p>Many psalms (about 116 of them) open with a short title, such as “A Psalm of David, when he fled from Absalom his son” (Psalm 3). They may name who it is by or for, how it was sung, or the occasion. They were probably added after the psalms were written, but they record very early traditions and deserve to be taken seriously. Fourteen tie a psalm to a moment in David’s life, like Psalm 3 with Absalom’s revolt (2 Samuel 15–18). Still, the meaning comes from the psalm itself; the setting helps you picture it.</p></div>
     <div><h3>5. Honest prayers</h3><p>The psalms don’t hide hard feelings. They ask “How long, O LORD? Will you forget me forever?” (13:1). Some even ask God to punish the wicked. The writer is not taking revenge: he speaks for people who are attacked and falsely accused, and asks God to do what God will do in the end, set things right (compare Romans 12:19). In light of Jesus, Christians pray this way while also praying for their enemies to turn (Matthew 5:44). God welcomes that honesty, and it gives us words for our worst days.</p></div>
     <div><h3>6. Sections, like stanzas</h3><p>Each psalm moves in sections, called strophes, like the stanzas of a hymn. These pages follow Samuel Terrien, who showed that the psalms are built from carefully balanced strophes, and each psalm page here is laid out by them. Notice where the speaker, the mood or the person spoken to changes: that is often where the psalm turns.</p></div>
-    <div><h3>7. Reading toward Jesus</h3><p>The New Testament hears many psalms fulfilled in Jesus. God’s words “You are my Son” (Psalm 2:7) echo at his baptism (Mark 1:11), and he prayed Psalm 22 from the cross: “My God, my God, why have you forsaken me?” (Matthew 27:46). Read a psalm on its own first, then ask how it points to him. <a class="tlink" href="#the-psalter">See the big story →</a></p></div>
+    <div><h3>7. Reading toward Jesus</h3><p>The New Testament hears many psalms fulfilled in Jesus. God’s words “You are my Son” (Psalm 2:7) echo at his baptism (Mark 1:11), and he prayed Psalm 22 from the cross: “My God, my God, why have you forsaken me?” (Matthew 27:46). Read a psalm on its own first, then ask how it points to him. <a class="tlink" href="/the-psalter/">See the big story →</a></p></div>
     <div><h3>8. Two words you’ll see</h3><p><b>Selah</b> appears 71 times in the Psalms (three times in Psalm 3). No one knows exactly what it means; most likely it marked a pause or a musical interlude. In these hymns it becomes an instrumental rest, a moment to let the words sink in.</p><p><b>The LORD</b>, in capitals, stands for God’s personal name, YHWH, which he revealed to Moses at the burning bush (Exodus 3:14–15). The hymns keep that capital.</p></div>
   </div>
   <h2 style="margin-top:56px">How the hymns are written</h2>
@@ -349,7 +351,7 @@ const how=()=>`<section class="band"><div class="wrap">
     <div><p>Every hymn here is in Common Meter, the rhythm of “Amazing Grace”: four lines of 8, 6, 8 and 6 syllables. Any congregation can sing it, and many familiar tunes fit. Each verse of the psalm becomes one stanza, kept as close to the Hebrew as a singable rhythm allows.</p></div>
     <div class="meter">How blest the man who will not walk<span>8</span><br>The way the godless guide,<span>6</span><br>Nor linger on the sinners’ road,<span>8</span><br>Nor sit at scoffers’ side.<span>6</span></div>
   </div>
-  <div class="story" style="margin-top:48px;display:block"><p class="rubric" style="margin:0">Try it</p><p class="st" style="margin:6px 0 10px">Start with Psalm 1.</p><ol class="tryit"><li>Read it slowly. Find the two ways: the one who loves God’s word, and the wicked.</li><li>Notice the pictures: a tree by streams of water, chaff blown by the wind.</li><li>Ask what it is inviting you to: where are you planted?</li><li>Then press play and sing it.</li></ol><a class="btn" href="#psalm-1">Open Psalm 1</a></div>
+  <div class="story" style="margin-top:48px;display:block"><p class="rubric" style="margin:0">Try it</p><p class="st" style="margin:6px 0 10px">Start with Psalm 1.</p><ol class="tryit"><li>Read it slowly. Find the two ways: the one who loves God’s word, and the wicked.</li><li>Notice the pictures: a tree by streams of water, chaff blown by the wind.</li><li>Ask what it is inviting you to: where are you planted?</li><li>Then press play and sing it.</li></ol><a class="btn" href="/psalm-1/">Open Psalm 1</a></div>
 </div></section>`;
 
 const ARC=[['Psalms 1–2','The gateway','The blessed man and the anointed King: the themes of Torah, kingship and Zion.'],['Book I · Psalms 3–41','Kingship established','David’s prayers in trouble; God upholds his king.'],['Books II–III · Psalms 42–89','Kingship broken','Laments over Jerusalem’s fall; Psalm 89 asks where God’s promise to David has gone.'],['Books IV–V · Psalms 90–150','Kingship restored','The LORD reigns; an ideal, afflicted yet victorious King and a Zion built by God.'],['Psalms 146–150','The final Hallelujah','The book ends in praise.']];
@@ -383,7 +385,7 @@ const G1=[
  [14,'The fool says, “No God”','','','Day','The people cry out']];
 const groupOne=g=>`<article class="grp">
   <div class="g1list"><div class="g1row"><span class="g1r">3–7</span><span>Prayers lifted toward Zion’s temple: enemies outside and trouble inside, by day and by night</span></div><div class="g1row mid"><span class="g1r">8–9</span><span>The center: praise to the God who crowns frail people (8) and thanks to God the Judge (9)</span></div><div class="g1row"><span class="g1r">10–14</span><span>The LORD looks out from Zion: his people, the poor and needy, cry out with one lonely voice, longing for rescue from Zion</span></div></div><div class="scroll g1wide"><div class="g1">
-    <div class="lab" style="grid-row:1">Psalm</div>${G1.map(p=>HAVE.includes(p[0])?`<a class="ps num" href="#psalm-${p[0]}"><b>${p[0]}</b></a>`:`<span class="ps num${p[0]===8||p[0]===9?' mid':''}"><b>${p[0]}</b></span>`).join('')}
+    <div class="lab" style="grid-row:1">Psalm</div>${G1.map(p=>HAVE.includes(p[0])?`<a class="ps num" href="/psalm-${p[0]}/"><b>${p[0]}</b></a>`:`<span class="ps num${p[0]===8||p[0]===9?' mid':''}"><b>${p[0]}</b></span>`).join('')}
     <div class="lab" style="grid-row:2">In its words</div>${G1.map(p=>{const mid=p[0]===8||p[0]===9;return `<div class="cell w${mid?' red':''}" style="grid-column:${p[0]-1};grid-row:2">${esc(p[1])}</div>`}).join('')}<div class="lab" style="grid-row:3">Time</div>${G1.map(p=>{const c=p[0]-1,mid=p[0]===8||p[0]===9;return `<div class="cell t ${p[4]==='Night'?'n':'d'}" style="grid-column:${c};grid-row:3">${p[4]}</div>`}).join('')}
     <div class="lab" style="grid-row:4">Prayer</div>${G1.map(p=>{const c=p[0]-1,mid=p[0]===8||p[0]===9;return `<div class="cell k${mid?' red':''}" style="grid-column:${c};grid-row:4">${esc(p[5])}</div>`}).join('')}
     <div class="lab" style="grid-row:5">Facing</div><div class="cell band" style="grid-column:2 / span 5;grid-row:5">Toward Zion’s temple</div><div class="cell band red" style="grid-column:7 / span 2;grid-row:5">God is King and Judge</div><div class="cell band" style="grid-column:9 / span 5;grid-row:5">Out from Zion</div>
@@ -394,10 +396,10 @@ const CT={"Group 1": "At the center: God is King and Judge", "Group 2": "At the 
 const GN={'Group 1':'The king in trouble','Group 2':'The promised King','Group 3':'Into Zion’s temple and out again','Group 4':'The LORD’s servant'};
 const grpBody=g=>{if(g.name==='Group 1')return groupOne(g);const D=Math.max(...g.ps.map(p=>p[1]));return `<article class="grp">
         <div class="vee" style="grid-template-columns:repeat(${g.ps.length},minmax(0,1fr));grid-template-rows:repeat(${D+1},auto)">
-    ${g.ps.map((p,i)=>{const c=p[1]===D&&D>0;const tag=HAVE.includes(p[0])?'a':'span';return `<${tag} class="ps${c?' mid':''}" ${tag==='a'?`href="#psalm-${p[0]}"`:''} style="grid-column:${i+1};grid-row:${p[1]+1}" title="Psalm ${p[0]}: ${esc(p[2])}"><b>${p[0]}</b><small>${esc(p[2])}</small>${p[3]?`<em class="ph">${esc(p[3])}</em>`:''}</${tag}>`}).join('')}
+    ${g.ps.map((p,i)=>{const c=p[1]===D&&D>0;const tag=HAVE.includes(p[0])?'a':'span';return `<${tag} class="ps${c?' mid':''}" ${tag==='a'?`href="/psalm-${p[0]}/"`:''} style="grid-column:${i+1};grid-row:${p[1]+1}" title="Psalm ${p[0]}: ${esc(p[2])}"><b>${p[0]}</b><small>${esc(p[2])}</small>${p[3]?`<em class="ph">${esc(p[3])}</em>`:''}</${tag}>`}).join('')}
     </div>${g.bands?`<div class="vbands" style="grid-template-columns:repeat(${g.ps.length},minmax(0,1fr))">${g.bands.map(b=>`<div class="cell band${b[3]?' red':''}" style="grid-column:${b[0]} / span ${b[1]}">${esc(b[2])}</div>`).join('')}</div>`:''}
     <ol class="vlist">${g.ps.map(p=>{const c=p[1]===D&&D>0;return `<li${c?' class="mid"':''}><b>${p[0]}</b><span>${esc(p[2])}${p[3]?`<i class="ph">${esc(p[3])}</i>`:''}</span></li>`}).join('')}</ol><div class="sm2"><p><b>The shape.</b> ${esc(g.shape)}</p><p><b>The message.</b> ${esc(g.note)}</p></div></article>`};
-const fl=(a,b)=>{const L=PS.filter(p=>p.n>=a&&p.n<=b);return L.length?`<ol class="flist">${L.map(p=>`<li><a href="#psalm-${p.n}"><span class="pl">▶</span><span><b>Psalm ${p.n}</b> ${esc(p.title)}</span><em>Sing →</em></a></li>`).join('')}</ol>`:`<p class="soon">Not yet sung</p>`};
+const fl=(a,b)=>{const L=PS.filter(p=>p.n>=a&&p.n<=b);return L.length?`<ol class="flist">${L.map(p=>`<li><a href="/psalm-${p.n}/"><span class="pl">▶</span><span><b>Psalm ${p.n}</b> ${esc(p.title)}</span><em>Sing →</em></a></li>`).join('')}</ol>`:`<p class="soon">Not yet sung</p>`};
 const fg=(r,h,c,a,b,ho)=>`<div class="fg"><p class="rubric">${r}</p><h3>${h}</h3>${ho?`<p class="hot">${ho}</p>`:''}<p class="fc">${c}</p>${fl(a,b)}</div>`;
 const bookOne=()=>`
   <div class="b1"><details class="gd"><summary><span class="gs"><span class="rubric">Psalms 1–2</span><span class="gt">The doorway</span><span class="gho">God’s word and God’s king</span></span></summary><article class="grp"><div class="vee" style="grid-template-columns:repeat(2,minmax(0,140px));gap:6px 8px">${[[1,'The blessed man and God’s word'],[2,'God’s king on Zion']].map(([n,l],i)=>`<span class="ps" style="grid-column:${i+1}"><b>${n}</b><small>${l}</small></span>`).join('')}</div><ol class="vlist"><li><b>1</b>The blessed man and God’s word</li><li><b>2</b>God’s king on Zion</li></ol><div class="sm2"><p><b>The shape.</b> Two psalms built alike. Each traces two ways of life and where they lead, and each begins or ends with “blessed” (1:1; 2:12).</p><p><b>The message.</b> Psalm 1 shows the blessed one who loves God’s word, rooted like a tree by water. Psalm 2 shows God’s king set on Zion while the nations rage. One Hebrew word ties them together: the righteous murmur God’s word (1:2) while the nations murmur plots against him (2:1). These psalms were placed at the front when Israel had no king at all, a quiet promise that God’s king is still coming. Hold on to both, God’s word and God’s king. You’ll meet them again at the heart of the book.</p></div></article></details>${G.map(g=>`<details class="gd"><summary><span class="gs"><span class="rubric">${g.name} · ${g.range}</span><span class="gt">${esc(GN[g.name])}</span><span class="gho">${esc(CT[g.name])}</span></span></summary>${grpBody(g)}</details>`).join('')}</div>
@@ -410,7 +412,7 @@ const psalter=()=>`<section class="band"><div class="wrap">
   <p class="idea" style="margin:26px 0 30px">The big idea: the king rises, the kingdom falls, and God’s true King is still coming, so the book ends in praise.</p>
   <div class="pmap">
    <div class="parc a1" style="flex-grow:1"><p class="ptag">The king rises</p>
-    <div class="pbooks"><a class="pbook" href="#book-one" style="flex-grow:1"><b>Book I</b><span>Psalms 1–41</span><p class="bd">God’s chosen king is kept safe. Even when his own son turns on him, God protects him and keeps his promise.</p></a></div></div>
+    <div class="pbooks"><a class="pbook" href="/book-one/" style="flex-grow:1"><b>Book I</b><span>Psalms 1–41</span><p class="bd">God’s chosen king is kept safe. Even when his own son turns on him, God protects him and keeps his promise.</p></a></div></div>
    <div class="parc a2" style="flex-grow:2"><p class="ptag">The kingdom falls</p>
     <div class="pbooks"><div class="pbook" style="flex-grow:1"><b>Book II</b><span>Psalms 42–72</span><p class="bd">David’s time comes to an end. The book closes with a prayer for a king who will rule forever (Psalm 72), then: “The prayers of David are ended.”</p></div><div class="pbook" style="flex-grow:1"><b>Book III</b><span>Psalms 73–89</span><p class="bd">The throne is lost and the temple lies in ruins (Psalm 74). Psalm 89 asks God where his promise has gone.</p></div></div></div>
    <div class="parc a3" style="flex-grow:2"><p class="ptag">God’s King is coming</p>
@@ -418,7 +420,7 @@ const psalter=()=>`<section class="band"><div class="wrap">
   </div>
   <p class="dnote">Why does David appear again after his prayers “are ended”? Those later psalms use his voice for the King God promised from his family.</p>
   <p style="max-width:62ch;margin-top:28px;font-size:18px;line-height:1.65">So singing the psalms in order is more than borrowing David’s words. It is following the story of God’s promised King, the story Christians see fulfilled in Jesus, “the son of David” (Matthew 1:1).</p>
-  <p style="margin-top:22px"><a class="btn" href="#book-one">Explore Book I, Psalms 1–41</a></p>
+  <p style="margin-top:22px"><a class="btn" href="/book-one/">Explore Book I, Psalms 1–41</a></p>
   
   <p class="src">Sources: Peter C. W. Ho, “The Macrostructural Design and Logic of the Psalter,” and David “Gunner” Gundersen, “A Story in the Psalms?”, in David M. Howard Jr. and Andrew J. Schmutzer, eds., <i>Reading the Psalms Theologically</i> (Lexham). Summarized in our own words.</p>
 </div></section>`;
@@ -429,7 +431,7 @@ const contact=()=>`<section class="band"><div class="wrap">
   <div class="talk" style="margin-top:28px"><h2>Email</h2><p class="addr big">contact@psalmsinverse.com</p><a class="btn" href="mailto:contact@psalmsinverse.com?subject=Psalms%20in%20Verse">Write an email</a></div>
   <div class="how" style="margin-top:40px">
     <div><h3>Using the hymns in church</h3><p>The hymns are written to the rhythm of “Amazing Grace,” so any congregation can sing them. You are free to use them in worship, no permission needed: project the words, print them in a bulletin, or play the lyric videos in a service. Please credit: “Words: Kurt Southern, Psalms in Verse (psalmsinverse.com).”</p></div>
-    <div><h3>Musicians</h3><p>Recorded your own version of one of these hymns? I would love to share it alongside the original. <a href="#about">Read more and send it in →</a></p></div>
+    <div><h3>Musicians</h3><p>Recorded your own version of one of these hymns? I would love to share it alongside the original. <a href="/about/">Read more and send it in →</a></p></div>
     <div><h3>Follow along</h3><p>Subscribe on YouTube to hear each new psalm as it’s released.</p><div class="btns"><a class="btn" href="${YT}" target="_blank" rel="noopener">Subscribe on YouTube</a></div></div>
   </div>
 </div></section>`;
@@ -441,7 +443,7 @@ const about=()=>`<section class="band"><div class="wrap">
     <p>Biblical studies has been a passion of mine ever since: reading the text closely, learning the Hebrew behind it and sitting with the best commentaries. Psalms in Verse is the outflow of that study. It is my way of turning careful study of each psalm into a faithful paraphrase the church can sing and meditate on.</p>
   </div>
   <div class="how" style="margin-top:44px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));max-width:980px">
-    <div><h3>What this is</h3><p>Each psalm becomes a hymn a congregation can sing: one stanza for every verse, written in Common Meter, the rhythm of “Amazing Grace,” and kept as close to the Hebrew as a singable rhythm allows, with nothing added. Each psalm comes with a lyric video and short teaching on what it means. <a href="#how-to-read">How to read a psalm →</a></p></div>
+    <div><h3>What this is</h3><p>Each psalm becomes a hymn a congregation can sing: one stanza for every verse, written in Common Meter, the rhythm of “Amazing Grace,” and kept as close to the Hebrew as a singable rhythm allows, with nothing added. Each psalm comes with a lyric video and short teaching on what it means. <a href="/how-to-read/">How to read a psalm →</a></p></div>
     <div><h3>How the music is made</h3><p>The words are mine, written with AI-assisted drafting. The recordings are produced with an AI music tool, from my lyrics and arrangement directions, so every hymn can be heard and sung along with now, while churches and musicians make their own versions.</p></div>
     <div><h3>How the teaching is made</h3><p>Every psalm is read with Allen P. Ross’s <i>A Commentary on the Psalms</i>, Duane A. Garrett’s <i>Psalms 1–72</i> and Samuel Terrien’s <i>The Psalms</i>, whose divisions of each psalm into sections shape each hymn. The big story of the Psalms follows Peter C. W. Ho’s chapter in <i>Reading the Psalms Theologically</i>, edited by David M. Howard Jr. and Andrew J. Schmutzer. The notes summarize their work in plain words.</p></div>
     <div><h3>What inspired it</h3><p>Three works got me started. James Vasquez’s <a href="https://www.westbowpress.com/en/bookstore/bookdetails/321612-the-psalms-in-verse" target="_blank" rel="noopener"><i>The Psalms – In Verse</i></a> sets all 150 psalms in rhyming, metered verse. Poor Bishop Hooper’s <a href="https://www.everypsalm.com" target="_blank" rel="noopener">EveryPsalm</a> project gave every psalm its own song, one each week for nearly three years. And John Keble’s <a href="https://commons.ptsem.edu/id/vermso00kebl" target="_blank" rel="noopener"><i>The Psalter, or Psalms of David: In English Verse</i></a> (1839) set the Psalms to tunes a congregation already knew.</p></div>
@@ -460,13 +462,13 @@ const about=()=>`<section class="band"><div class="wrap">
     <p style="max-width:66ch;color:var(--soft);font-size:15px">The 1650 version runs its stanzas across the verses: its first stanza holds verse 1 and part of verse 2. Here each stanza is one verse, numbered. Same psalm, same meter, sung to the same kind of tune.</p>
   </div>
   <div class="story" style="margin-top:48px;display:block"><p class="rubric" style="margin:0">Calling musicians</p><p class="st" style="margin:6px 0 8px">Record your own version.</p><p style="margin:0 0 14px;max-width:62ch">Are you a worship leader, church band or songwriter? I would love to share your recording here, alongside the original, so congregations can hear different ways to sing each psalm. The words are free to use. Send a link and a line about who you are.</p><a class="btn" href="mailto:contact@psalmsinverse.com?subject=A%20recording%20for%20Psalms%20in%20Verse">Send your recording</a></div>
-  <p style="margin-top:28px;color:var(--soft)">Questions, corrections, or news of your church singing these hymns are always welcome at <a href="#contact">contact@psalmsinverse.com</a>.</p>
+  <p style="margin-top:28px;color:var(--soft)">Questions, corrections, or news of your church singing these hymns are always welcome at <a href="/contact/">contact@psalmsinverse.com</a>.</p>
 </div></section>`;
 const bookPage=()=>`<section class="band"><div class="wrap">
-  <p class="back"><a href="#the-psalter">← The whole Psalter</a></p><p class="rubric">Psalms 1–41</p><h1>Book I</h1>
+  <p class="back"><a href="/the-psalter/">← The whole Psalter</a></p><p class="rubric">Psalms 1–41</p><h1>Book I</h1>
   <p class="lede">Book I is mostly David’s prayers while his enemies hunt him: honest, frightened, hopeful prayers. It opens with David fleeing his own son (Psalm 3) and closes with a close friend’s betrayal (41:9), words Jesus applied to Judas. Someone gathered these prayers with great care. After a two-psalm doorway, they fall into four groups, and at the heart of each one, marked in red, stands the psalm that tells you what the group is about. Tap a group to open it.</p>
   ${bookOne()}
-  <div class="b1sum"><h2>What the centers tell us</h2><p>Look at what sits at the heart of each group. God is King and Judge. His word is perfect, and his King lives by it. He reigns over every storm. And his servant, sick and sorry for his sin, asks God to remember him.</p><p>That is how Book I teaches us to pray: honest about our trouble, with our eyes on God’s throne, trusting him to remember us.</p><p>If you are praying from a hard place, you are in good company. The Psalter’s later sections end the same way, with a suffering king at prayer (around Psalms 86 and 138–145), and each one begins with the reign of God and his King. Trouble never gets the first word, and the whole book ends in praise.</p><p style="margin-top:22px"><a class="btn" href="#the-psalter">← Back to the whole Psalter</a></p></div>
+  <div class="b1sum"><h2>What the centers tell us</h2><p>Look at what sits at the heart of each group. God is King and Judge. His word is perfect, and his King lives by it. He reigns over every storm. And his servant, sick and sorry for his sin, asks God to remember him.</p><p>That is how Book I teaches us to pray: honest about our trouble, with our eyes on God’s throne, trusting him to remember us.</p><p>If you are praying from a hard place, you are in good company. The Psalter’s later sections end the same way, with a suffering king at prayer (around Psalms 86 and 138–145), and each one begins with the reign of God and his King. Trouble never gets the first word, and the whole book ends in praise.</p><p style="margin-top:22px"><a class="btn" href="/the-psalter/">← Back to the whole Psalter</a></p></div>
   <p class="src">Structure from Peter C. W. Ho, with insights from James Hamilton, David Gundersen, Seth Postell and Jill Firth, in <i>Reading the Psalms Theologically</i> (Lexham), put in our own words.</p>
 </div></section>`;
 const app=()=>`<section class="band"><div class="wrap">
@@ -483,13 +485,13 @@ const refBody=b=>b.map(x=>x.t==='p'?`<p>${esc(x.x)}</p>`:x.t==='h'?`<h2>${esc(x.
 const hymns=()=>`<section class="band"><div class="wrap">
   <p class="rubric">Sing along</p><h1>The hymns</h1>
   <p class="lede">Every psalm sung so far, newest first. Each one has a lyric video, the words, short teaching and chords for your band.</p>
-  <div class="rlist">${PS.slice().reverse().map(p=>`<a class="rcard" href="#psalm-${p.n}"><img src="videos/cover-psalm-${p.n}.jpg" alt="Psalm ${p.n} cover" loading="lazy"><div><p class="rubric">Psalm ${p.n}</p><h3>${esc(p.title)}</h3><p>${esc(p.intro)}</p><span class="more">Sing Psalm ${p.n} →</span></div></a>`).join('')}</div>
+  <div class="rlist">${PS.slice().reverse().map(p=>`<a class="rcard" href="/psalm-${p.n}/"><img src="videos/cover-psalm-${p.n}.jpg" alt="Psalm ${p.n} cover" loading="lazy"><div><p class="rubric">Psalm ${p.n}</p><h3>${esc(p.title)}</h3><p>${esc(p.intro)}</p><span class="more">Sing Psalm ${p.n} →</span></div></a>`).join('')}</div>
   <p class="soonr" style="margin-top:28px;color:var(--soft)">More psalms are on the way. <a href="${YT}" target="_blank" rel="noopener">Subscribe on YouTube</a> to hear each one as it is released.</p>
 </div></section>`;
 const chords=()=>`<section class="band"><div class="wrap">
   <p class="rubric">For worship leaders</p><h1>Chords and charts</h1>
   <p class="lede">Free chord charts for every hymn, ready for your band. The chords are kept simple, and most psalms repeat one pattern for every stanza, so a band can learn them quickly.</p>
-  <div class="rlist">${PS.filter(p=>p.dl).slice().reverse().map(p=>`<div class="rcard" style="cursor:default"><img src="videos/cover-psalm-${p.n}.jpg" alt="Psalm ${p.n} cover" loading="lazy"><div><p class="rubric">Psalm ${p.n}</p><h3><a href="#psalm-${p.n}" style="color:inherit;text-decoration:none">${esc(p.title)}</a></h3><p>${p.dl.key}.</p><div class="btns" style="margin-top:12px"><a class="btn" href="downloads/psalm-${p.n}-chord-chart.pdf" download>Chord chart (PDF)</a>${p.dl.lead?`<a class="btn ghost" href="downloads/psalm-${p.n}-lead-sheet.pdf" download>Lead sheet (PDF)</a>`:''}<a class="btn ghost" href="downloads/psalm-${p.n}.chordpro" download>ChordPro file</a></div><p style="margin-top:10px"><a href="#psalm-${p.n}">Words, lyric video and teaching →</a></p></div></div>`).join('')}</div>
+  <div class="rlist">${PS.filter(p=>p.dl).slice().reverse().map(p=>`<div class="rcard" style="cursor:default"><img src="videos/cover-psalm-${p.n}.jpg" alt="Psalm ${p.n} cover" loading="lazy"><div><p class="rubric">Psalm ${p.n}</p><h3><a href="/psalm-${p.n}/" style="color:inherit;text-decoration:none">${esc(p.title)}</a></h3><p>${p.dl.key}.</p><div class="btns" style="margin-top:12px"><a class="btn" href="downloads/psalm-${p.n}-chord-chart.pdf" download>Chord chart (PDF)</a>${p.dl.lead?`<a class="btn ghost" href="downloads/psalm-${p.n}-lead-sheet.pdf" download>Lead sheet (PDF)</a>`:''}<a class="btn ghost" href="downloads/psalm-${p.n}.chordpro" download>ChordPro file</a></div><p style="margin-top:10px"><a href="/psalm-${p.n}/">Words, lyric video and teaching →</a></p></div></div>`).join('')}</div>
   <div class="how" style="margin-top:40px">
     <div><h3>What's in each download</h3><p>The <b>chord chart</b> has every stanza with chords over the words, plus a capo version for guitar. The <b>lead sheet</b> shows the melody for pianists and singers. The <b>ChordPro file</b> imports straight into apps like Planning Center and OnSong.</p></div>
     <div><h3>Any Common Meter tune works</h3><p>Every hymn here is in Common Meter (8.6.8.6), the meter of “Amazing Grace,” “O God, Our Help in Ages Past” and many others. If your congregation already knows a Common Meter tune, you can sing these words to it.</p></div>
@@ -499,16 +501,35 @@ const chords=()=>`<section class="band"><div class="wrap">
 </div></section>`;
 const routes={'chords':chords,'hymns':hymns,'app':app,'book-one':bookPage,'home':home,'how-to-read':how,'the-psalter':psalter,'contact':contact,'about':about};
 PS.forEach(p=>routes['psalm-'+p.n]=()=>psalm(p));
+const TT={home:['Psalms in Verse: The Psalms as Hymns You Can Sing','The Psalms set as congregational hymns, one stanza for every verse, with lyric videos, short teaching and free chord charts.'],
+hymns:['The Hymns: Every Psalm Sung So Far | Psalms in Verse','Every psalm set as a hymn so far, newest first, each with a lyric video, the words, short teaching and chords.'],
+chords:['Free Psalm Chord Charts and ChordPro Files | Psalms in Verse','Free chord charts and ChordPro files for every Psalms in Verse hymn, for worship leaders and church bands.'],
+'the-psalter':['The Psalms as One Story | Psalms in Verse','How the five books of the Psalms tell one story: God’s King, the loss of the throne, and the LORD who still reigns.'],
+'book-one':['Book I of the Psalms (Psalms 1–41): Structure and Message | Psalms in Verse','How Psalms 1–41 are arranged: a two-psalm doorway and four groups, each with a psalm at its heart.'],
+'how-to-read':['How to Read a Psalm | Psalms in Verse','A short, plain guide to reading the Psalms: poetry, parallel lines, and praying them honestly.'],
+about:['About Psalms in Verse','Who makes Psalms in Verse, how the hymns and teaching are made, and the 1650 Scottish Psalter tradition behind them.'],
+contact:['Contact | Psalms in Verse','Questions, corrections, or news of your church singing these psalms.'],
+app:['Get the App | Psalms in Verse','Add Psalms in Verse to your phone’s home screen.']};
+PS.forEach(p=>TT['psalm-'+p.n]=[`Psalm ${p.n} Hymn: ${p.title} | Psalms in Verse`,p.idea]);
+const routeKey=()=>{const h=location.hash.slice(1);if(h&&routes[h]){history.replaceState(null,'',h==='home'?'/':'/'+h+'/');return h}
+  const path=location.pathname.replace(/^\/|\/$/g,'').replace(/index\.html$/,'');return routes[path]?path:'home'};
 const render=()=>{
-  const h=(location.hash||'#home').slice(1);
-  const key=routes[h]?h:'home';
+  const key=routeKey();
   view.innerHTML=routes[key]();{const m=document.querySelector('.menu');if(m){m.setAttribute('aria-expanded','false');document.getElementById('mainnav').classList.remove('open')}}
-  document.querySelectorAll('header nav a').forEach(a=>{if(a.getAttribute('href')==='#'+(key.startsWith('psalm-')?'hymns':key==='book-one'?'the-psalter':key))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  const cur=key.startsWith('psalm-')?'hymns':key==='book-one'?'the-psalter':key;
+  document.querySelectorAll('header nav a').forEach(a=>{if(a.getAttribute('href')===(cur==='home'?'/':'/'+cur+'/'))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  const t=TT[key]||TT.home;document.title=t[0];
+  const md=document.querySelector('meta[name="description"]');if(md)md.setAttribute('content',t[1]);
+  const cl=document.querySelector('link[rel="canonical"]');if(cl)cl.setAttribute('href','https://psalmsinverse.com'+(key==='home'?'/':'/'+key+'/'));
   window.scrollTo(0,0);
 };
+document.addEventListener('click',e=>{const a=e.target.closest('a');if(!a||e.metaKey||e.ctrlKey||e.shiftKey||a.target)return;
+  const href=a.getAttribute('href')||'';if(!/^\/([a-z0-9-]+\/)?$/.test(href))return;
+  const k=href.replace(/\//g,'')||'home';if(!routes[k])return;e.preventDefault();history.pushState(null,'',href);render()});
+window.addEventListener('popstate',render);
 window.addEventListener('hashchange',render);
 render();
-if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));
 }
 </script>
 </body>

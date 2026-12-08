@@ -106,6 +106,16 @@ a.pbook{border:1.5px solid var(--red)}a.pbook b{color:var(--red)}a.pbook:hover{b
 .tryit{margin:0 0 14px;padding-left:20px;font-size:16.5px;line-height:1.7}
 .rsong{margin:10px 0 0;font-size:16px;color:var(--ink)}
 .rlist{display:grid;gap:18px;margin-top:30px;max-width:900px}
+.hlist{list-style:none;margin:36px 0 0;padding:0;max-width:900px;border-top:1px solid var(--line)}
+.hrow{display:grid;grid-template-columns:76px 1fr auto;gap:26px;align-items:center;padding:24px 14px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink);transition:background .15s}
+.hrow:hover{background:var(--panel)}
+.hnum{font-family:"EB Garamond",serif;font-size:52px;line-height:.9;color:var(--red);text-align:center}
+.hnum small{display:block;font-family:inherit;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--soft);margin-bottom:6px}
+.hrow h3{margin:0 0 6px;font-size:26px;color:var(--ink)}
+.hrow p{margin:0;color:var(--soft)}
+.harr{font-size:22px;color:var(--red);transition:transform .15s}
+.hrow:hover h3{color:var(--red)}.hrow:hover .harr{transform:translateX(4px)}
+@media(max-width:640px){.hrow{grid-template-columns:52px 1fr;gap:16px;padding:20px 6px}.hnum{font-size:40px}.harr{display:none}.hrow h3{font-size:22px}}
 .rcard{display:grid;grid-template-columns:minmax(0,180px) 1fr;gap:22px;align-items:center;text-decoration:none;color:var(--ink);background:var(--panel);border-radius:10px;padding:16px}
 .rcard img{width:100%;height:auto;border-radius:6px;display:block}.rcard h3{margin:4px 0 6px;font-size:24px}.rcard p{margin:0;color:var(--soft)}.rcard .rubric{margin:0}.rcard .more{display:inline-block;margin-top:12px;color:var(--red);font-weight:600}.rcard:hover h3{color:var(--red)}
 .soonr{margin-top:22px;color:var(--soft);font-size:15px}
@@ -503,7 +513,7 @@ const refBody=b=>b.map(x=>x.t==='p'?`<p>${esc(x.x)}</p>`:x.t==='h'?`<h2>${esc(x.
 const hymns=()=>`<section class="band"><div class="wrap">
   <p class="rubric">Sing along</p><h1>The hymns</h1>
   <p class="lede">Every psalm sung so far, newest first. Each one has a lyric video, the words, short teaching and chords for your band.</p>
-  <div class="rlist">${PS.slice().reverse().map(p=>`<a class="rcard" href="/psalm-${p.n}/"><img src="videos/cover-psalm-${p.n}.jpg" alt="Psalm ${p.n} cover" loading="lazy"><div><p class="rubric">Psalm ${p.n}</p><h3>${esc(p.title)}</h3><p>${esc(p.intro)}</p><span class="more">Sing Psalm ${p.n} →</span></div></a>`).join('')}</div>
+  <ol class="hlist">${PS.slice().reverse().map(p=>`<li><a class="hrow" href="/psalm-${p.n}/" aria-label="Psalm ${p.n}: ${esc(p.title)}"><span class="hnum"><small>Psalm</small>${p.n}</span><span class="hbody"><h3>${esc(p.title)}</h3><p>${esc(p.intro)}</p></span><span class="harr" aria-hidden="true">→</span></a></li>`).join('')}</ol>
   <p class="soonr" style="margin-top:28px;color:var(--soft)">More psalms are on the way. <a href="${YT}" target="_blank" rel="noopener">Subscribe on YouTube</a> to hear each one as it is released.</p>
 </div></section>`;
 const chords=()=>`<section class="band"><div class="wrap">

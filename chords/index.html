@@ -6,8 +6,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Free Psalm Chord Charts and ChordPro Files | Psalms in Verse</title>
 <meta name="description" content="Free chord charts and ChordPro files for every Psalms in Verse hymn, for worship leaders and church bands.">
-<meta property="og:title" content="Psalms in Verse">
-<meta property="og:description" content="The Psalms set as singable hymns, one stanza for every verse.">
+<meta property="og:title" content="Free Psalm Chord Charts and ChordPro Files | Psalms in Verse">
+<meta property="og:description" content="Free chord charts and ChordPro files for every Psalms in Verse hymn, for worship leaders and church bands.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://psalmsinverse.com/chords/">
+<meta property="og:image" content="https://psalmsinverse.com/og.jpg">
+<meta property="og:site_name" content="Psalms in Verse">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json" id="ld">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://psalmsinverse.com/#site","name":"Psalms in Verse","url":"https://psalmsinverse.com/"},{"@type":"Organization","@id":"https://psalmsinverse.com/#org","name":"Psalms in Verse","url":"https://psalmsinverse.com/","logo":"https://psalmsinverse.com/og.jpg","sameAs":["https://www.youtube.com/channel/UCgmWLGdhmOMtrJeKoUrkLXA"]}]}</script>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#000000">
@@ -530,7 +536,18 @@ chords:['Free Psalm Chord Charts and ChordPro Files | Psalms in Verse','Free cho
 about:['About Psalms in Verse','Who makes Psalms in Verse, how the hymns and teaching are made, and the 1650 Scottish Psalter tradition behind them.'],
 contact:['Contact | Psalms in Verse','Questions, corrections, or news of your church singing these psalms.'],
 app:['Get the App | Psalms in Verse','Add Psalms in Verse to your phone’s home screen.']};
-PS.forEach(p=>TT['psalm-'+p.n]=[`Psalm ${p.n} Hymn: ${p.title} | Psalms in Verse`,p.idea]);
+const VMETA={1:['2026-12-05',148],2:['2026-12-05',237],3:['2026-12-05',158],4:['2026-12-06',198],5:['2026-12-07',245],6:['2026-12-07',245],19:['2026-12-08',317]};
+const pdesc=p=>`Psalm ${p.n} as a singable hymn, with lyric video, words, short teaching${p.dl?' and free chords':''}. ${p.intro||''}`.trim();
+PS.forEach(p=>TT['psalm-'+p.n]=[`Psalm ${p.n} Hymn: ${p.title} | Psalms in Verse`,pdesc(p)]);
+const ytid=u=>(u||'').split('/').pop().split('?')[0];
+const ldFor=key=>{
+  const site={'@type':'WebSite','@id':'https://psalmsinverse.com/#site',name:'Psalms in Verse',url:'https://psalmsinverse.com/'};
+  const org={'@type':'Organization','@id':'https://psalmsinverse.com/#org',name:'Psalms in Verse',url:'https://psalmsinverse.com/',logo:'https://psalmsinverse.com/og.jpg',sameAs:['https://www.youtube.com/channel/UCgmWLGdhmOMtrJeKoUrkLXA']};
+  const g=[site,org];
+  if(key.startsWith('psalm-')){const p=PS.find(x=>'psalm-'+x.n===key),m=VMETA[p.n];
+    if(p&&p.video&&m){const id=ytid(p.video);g.push({'@type':'VideoObject',name:`Psalm ${p.n} Hymn – ${p.title}`,description:pdesc(p),thumbnailUrl:[`https://psalmsinverse.com/videos/psalm-${p.n}.jpg`,`https://i.ytimg.com/vi/${id}/hqdefault.jpg`],uploadDate:m[0]+'T12:00:00-08:00',duration:`PT${Math.floor(m[1]/60)}M${m[1]%60}S`,contentUrl:`https://psalmsinverse.com/videos/psalm-${p.n}.mp4`,embedUrl:`https://www.youtube.com/embed/${id}`,inLanguage:'en',publisher:{'@id':'https://psalmsinverse.com/#org'}})}}
+  return JSON.stringify({'@context':'https://schema.org','@graph':g});
+};
 const routeKey=()=>{const h=location.hash.slice(1);if(h&&routes[h]){history.replaceState(null,'',h==='home'?'/':'/'+h+'/');return h}
   const path=location.pathname.replace(/^\/|\/$/g,'').replace(/index\.html$/,'');return routes[path]?path:'home'};
 const render=()=>{
@@ -541,6 +558,10 @@ const render=()=>{
   const t=TT[key]||TT.home;document.title=t[0];
   const md=document.querySelector('meta[name="description"]');if(md)md.setAttribute('content',t[1]);
   const cl=document.querySelector('link[rel="canonical"]');if(cl)cl.setAttribute('href','https://psalmsinverse.com'+(key==='home'?'/':'/'+key+'/'));
+  {const url='https://psalmsinverse.com'+(key==='home'?'/':'/'+key+'/'),set=(q,v)=>{const e=document.querySelector(q);if(e)e.setAttribute('content',v)};
+   set('meta[property="og:title"]',t[0]);set('meta[property="og:description"]',t[1]);set('meta[property="og:url"]',url);
+   set('meta[property="og:image"]',key.startsWith('psalm-')?`https://psalmsinverse.com/videos/${key}.jpg`:'https://psalmsinverse.com/og.jpg');
+   const ld=document.getElementById('ld');if(ld)ld.textContent=ldFor(key);}
   window.scrollTo(0,0);
 };
 document.addEventListener('click',e=>{const a=e.target.closest('a');if(!a||e.metaKey||e.ctrlKey||e.shiftKey||a.target)return;

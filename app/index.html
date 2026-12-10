@@ -518,8 +518,8 @@ const hymns=()=>`<section class="band"><div class="wrap">
   <p class="soonr" style="margin-top:28px;color:var(--soft)">More psalms are on the way. <a href="${YT}" target="_blank" rel="noopener">Subscribe on YouTube</a> to hear each one as it is released.</p>
 </div></section>`;
 const chords=()=>`<section class="band"><div class="wrap">
-  <p class="rubric">For worship leaders</p><h1>Chords and charts</h1>
-  <p class="lede">Free chord charts for every hymn, ready for your band. The chords are kept simple, and most psalms repeat one pattern for every stanza, so a band can learn them quickly.</p>
+  <p class="rubric">For worship leaders</p><h1>Chords and sheet music</h1>
+  <p class="lede">Free chord charts for every hymn, ready for your band. The chords are kept simple, and most psalms repeat one pattern for every stanza, so a band can learn them quickly. Every hymn also has a melody lead sheet, so a pianist or soloist can follow the tune.</p>
   <div class="rlist">${PS.filter(p=>p.dl).slice().reverse().map(p=>`<div class="rcard" style="cursor:default"><img src="videos/cover-psalm-${p.n}.jpg" alt="Psalm ${p.n} cover" loading="lazy"><div><p class="rubric">Psalm ${p.n}</p><h3><a href="/psalm-${p.n}/" style="color:inherit;text-decoration:none">${esc(p.title)}</a></h3><p>${p.dl.key}.</p><div class="btns" style="margin-top:12px"><a class="btn" href="downloads/psalm-${p.n}-chord-chart.pdf" download>Chord chart (PDF)</a>${p.dl.lead?`<a class="btn ghost" href="downloads/psalm-${p.n}-lead-sheet.pdf" download>Lead sheet (PDF)</a>`:''}<a class="btn ghost" href="downloads/psalm-${p.n}.chordpro" download>ChordPro file</a></div><p style="margin-top:10px"><a href="/psalm-${p.n}/">Words, lyric video and teaching →</a></p></div></div>`).join('')}</div>
   <div class="how" style="margin-top:40px">
     <div><h3>What's in each download</h3><p>The <b>chord chart</b> has every stanza with chords over the words, plus a capo version for guitar. The <b>lead sheet</b> shows the melody for pianists and singers. The <b>ChordPro file</b> imports straight into apps like Planning Center and OnSong.</p></div>
@@ -530,9 +530,9 @@ const chords=()=>`<section class="band"><div class="wrap">
 </div></section>`;
 const routes={'chords':chords,'hymns':hymns,'app':app,'book-one':bookPage,'home':home,'how-to-read':how,'the-psalter':psalter,'contact':contact,'about':about};
 PS.forEach(p=>routes['psalm-'+p.n]=()=>psalm(p));
-const TT={home:['Psalms in Verse: The Psalms as Hymns You Can Sing','The Psalms set as congregational hymns, one stanza for every verse, with lyric videos, short teaching and free chord charts.'],
+const TT={home:['Psalms in Verse: The Psalms as Hymns You Can Sing','The Psalms set as congregational hymns, one stanza for every verse, with lyric videos, short teaching, and free chord charts and sheet music.'],
 hymns:['The Hymns: Every Psalm Sung So Far | Psalms in Verse','Every psalm set as a hymn so far, newest first, each with a lyric video, the words, short teaching and chords.'],
-chords:['Free Psalm Chord Charts and ChordPro Files | Psalms in Verse','Free chord charts and ChordPro files for every Psalms in Verse hymn, for worship leaders and church bands.'],
+chords:['Free Psalm Chord Charts and Sheet Music | Psalms in Verse','Free chord charts, melody sheet music and ChordPro files for every Psalms in Verse hymn, for worship leaders, pianists and church bands.'],
 'the-psalter':['The Psalms as One Story | Psalms in Verse','How the five books of the Psalms tell one story: God’s King, the loss of the throne, and the LORD who still reigns.'],
 'book-one':['Book I of the Psalms (Psalms 1–41): Structure and Message | Psalms in Verse','How Psalms 1–41 are arranged: a two-psalm doorway and four groups, each with a psalm at its heart.'],
 'how-to-read':['How to Read a Psalm | Psalms in Verse','A short, plain guide to reading the Psalms: poetry, parallel lines, and praying them honestly.'],
